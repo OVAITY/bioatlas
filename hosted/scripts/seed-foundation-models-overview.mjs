@@ -290,9 +290,9 @@ try {
     },
     {
       name: "The Nucleotide Transformer: Building and Evaluating Robust Foundation Models for Human Genomics",
-      venue: "bioRxiv",
-      publishedOn: "2023-01-11",
-      doi: "10.1101/2023.01.11.523679",
+      venue: "Nature Methods",
+      publishedOn: "2024-11-28",
+      doi: "10.1038/s41592-024-02523-z",
       summary: "Nucleotide Transformer: Up to 2.5B-parameter DNA foundation models for variant prioritization and regulatory-element prediction.",
     },
   ];

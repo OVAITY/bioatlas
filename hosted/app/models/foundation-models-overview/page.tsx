@@ -58,8 +58,11 @@ export default function Page() {
           <h3 style={{ marginTop: 0 }}>Related Resources</h3>
           <ul style={{ marginBottom: 0 }}>
             <li><Link href="/learn/foundation-models">Foundation Models Primer (For Newcomers)</Link></li>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Hash-based SPA routes for the main single-page app */}
             <li><a href="/#/models">Browse 2,565 AI Foundation Models</a></li>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Hash-based SPA routes for the main single-page app */}
             <li><a href="/#/glossary">BioAtlas Glossary</a></li>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Hash-based SPA routes for the main single-page app */}
             <li><a href="/#/learn">Learning Hub</a></li>
           </ul>
         </nav>
