@@ -122,14 +122,14 @@ The training task: **predict masked gene expression** from other genes in the sa
 - 200+ million protein structures now predicted and freely accessible
 
 **Real-world impact:**
-- Drug discovery: Predict drug-binding pockets before experimental validation
-- Structural biology: Solve structures that resist crystallization
+- Drug discovery: Predict drug-binding pockets to guide experimental validation
+- Structural biology: Provide models for proteins that resist crystallization
 - Synthetic biology: Design proteins with desired shapes
 
 **Limitations:**
-- Less accurate for proteins without evolutionary relatives (orphan proteins)
-- Doesn't model protein dynamics or conformational changes
-- Ligand binding still requires validation
+- Less accurate for proteins without evolutionary relatives (orphan proteins with shallow sequence alignments)
+- Outputs single static structures; doesn't explicitly model conformational dynamics
+- Protein–ligand predictions must be validated experimentally before high-throughput use
 
 ---
 
@@ -144,9 +144,9 @@ The training task: **predict masked gene expression** from other genes in the sa
 Generated a novel fluorescent protein 58% identical to known fluorescent proteins—equivalent to simulating 500 million years of evolution—and experimentally validated it works.
 
 **How it works:**
-- Model learns what makes a protein fold and function from millions of natural examples
+- Model learns patterns of protein folding and function from millions of natural examples
 - Given a desired property (e.g., "binds this molecule"), generates sequences predicted to have that property
-- Not all generations work (10-50% success rate), but far better than random guessing
+- Experimental validation is essential; success rates vary widely by task complexity
 
 ---
 
@@ -245,7 +245,7 @@ Embeddings with similar vectors represent biologically similar entities. This en
 Foundation models are powerful but not magic. Key limitations:
 
 ### 1. **Hallucination**
-Generative models (ESM-3, RFdiffusion) sometimes produce proteins that don't fold or don't have the intended function. Success rates vary (10-90%) depending on the task.
+Generative models (ESM-3, RFdiffusion) sometimes produce sequences that don't fold or lack the intended function. Experimental validation is required; success rates vary widely depending on task complexity.
 
 ### 2. **Data Bias**
 Models reflect biases in training data:

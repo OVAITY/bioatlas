@@ -68,7 +68,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 #### **Protein Structure Prediction**
 
 **What works:**
-- **Single-chain protein structure prediction** with AlphaFold 2 achieves near-experimental accuracy for most proteins. In CASP15 (2022), over 90% of targets had best predictions <3 Å Cα RMSD, and 40% <1 Å [Kryshtafovych et al., Proteins 2023, DOI: 10.1002/prot.26617].
+- **Single-chain protein structure prediction** with AlphaFold 2 achieves near-experimental accuracy for most proteins. In CASP15 (2022), over 90% of best-model predictions had Cα RMSD below 3 Å, and 40% below 1 Å [Kryshtafovych et al., Proteins 2023, DOI: 10.1002/prot.26617]. Note: These are best predictions across all participating groups, not default AlphaFold2 runs.
 - **Accuracy is reliable when:**
   - The protein has homologs in sequence databases (not orphan proteins)
   - Structure is globular and folded (not intrinsically disordered)
@@ -127,12 +127,12 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 #### **Single-Cell Analysis**
 
 **What works:**
-- **Cell-type annotation:** scGPT and Geneformer achieve >90% accuracy on held-out cell types when pretrained on tens of millions of cells and fine-tuned on small labeled datasets [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0; Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9].
+- **Cell-type annotation:** scGPT achieves a median of 93% accuracy across 10 cell-type annotation benchmark datasets when fine-tuned on 100-1,000 labeled cells per dataset; Geneformer achieves similarly high accuracy in the low-data regime [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0; Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9].
 - **Batch integration:** Foundation models learn cell embeddings that generalize across batches, donors, and technologies (10x, Smart-seq2)
 - **Perturbation prediction:** Geneformer fine-tuned on small-molecule or genetic perturbation datasets predicts gene-expression changes (Pearson correlation ~0.6-0.8 for in-distribution perturbations) [Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9]
 
 **Evidence:**
-- scGPT pretrained on 33 million human cells achieves 93% median accuracy on 10 cell-type annotation benchmarks after fine-tuning [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0]
+- scGPT pretrained on 33 million human cells achieves 93% median accuracy across 10 cell-type annotation benchmark datasets when fine-tuned with 100-1,000 labeled cells per dataset [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0]
 - Geneformer attention weights encode gene-network hierarchy without supervision; validated against ChIP-seq and perturbation data [Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9]
 
 **Limitations:**
@@ -223,7 +223,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 - **Hallucination:** Some generated sequences do not fold or lack intended function; success rate for synthesized designs varies (11 tested, 1 bright fluorescent protein validated)
 - **Structure tokenization lossy:** VQ-VAE discretization of 3D coordinates loses sub-angstrom detail
 - **Expensive inference:** 98B parameters require substantial compute for generation
-- **Weights not fully open:** EvolutionaryScale API provides access to 7B-parameter ESM3-open; 98B model access restricted
+- **Weights partially restricted:** As of the bioRxiv preprint (July 2024), EvolutionaryScale released a smaller open-weight model (details vary by version); the 98B-parameter model is accessible via API only
 
 **Evidence:**
 - Experimental validation: EvGFP fluorescent protein (58% identity to known GFPs) is functional and bright [Hayes et al., Science 2025]
@@ -272,9 +272,9 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 
 #### **Nucleotide Transformer (2023)**
 
-**Architecture:** Transformer encoder (up to 2.5B parameters) trained on 3,202 human genomes or 850 multi-species genomes  
+**Architecture:** Transformer encoder (up to 2.5B parameters, various model sizes: 50M-2.5B) trained on either 3,202 diverse human genomes OR 850 genomes from multiple species  
 **Developer:** InstaDeep, NVIDIA  
-**Reference:** [Dalla-Torre et al., bioRxiv 2023, DOI: 10.1101/2023.01.11.523679]
+**Reference:** [Dalla-Torre et al., bioRxiv 2023, DOI: 10.1101/2023.01.11.523679] — **Status:** Preprint as of Dec 2026
 
 **Use Cases:**
 - Variant-effect prediction (pathogenicity scoring, eQTL prioritization)
@@ -339,7 +339,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 - Zero-shot transfer across tissues and datasets
 
 **Strengths:**
-- **Largest single-cell pretraining corpus:** 33 million cells from 51 tissues, 441 studies
+- **Largest single-cell pretraining corpus at time of publication:** 33 million human cells from 51 tissues, 441 studies (CELLxGENE, May 2023 release)
 - **Multi-omic:** Handles scRNA-seq and scATAC-seq jointly
 - **High annotation accuracy:** 93% median accuracy on 10 cell-type benchmarks after fine-tuning [Cui et al., Nature Methods 2024]
 - **Openly available:** Code and weights on GitHub (bowang-lab/scGPT) under MIT License
@@ -584,13 +584,13 @@ With this overview and connected content, BioAtlas enables readers to answer:
    - Answer: scGPT if multi-omic integration needed; Geneformer if interpretability and gene-network inference are priorities; both require fine-tuning on your dataset
 
 4. **Can I design a novel enzyme with desired function?**
-   - Answer: Yes, using ESM-3 or RFdiffusion, but expect 10-50% success rate; prioritize designs with high confidence scores; validate experimentally
+   - Answer: Generative models (ESM-3, RFdiffusion) can propose designs, but experimental validation is essential; published success rates vary widely by task complexity (some motif-scaffolding tasks >50%, others much lower); always validate
 
 5. **Are genomic foundation models useful for plant/non-human genomes?**
    - Answer: Nucleotide Transformer multi-species model (850 genomes) may transfer; Evo is prokaryote-only; eukaryotic-specific models needed for intron splicing, distal enhancers
 
 6. **How much does it cost to run these models?**
-   - Answer: AlphaFold Server / ESMFold: free for academic use; large models (ESM-3 98B, Evo 7B): $10-100/job on cloud GPUs; precomputed databases (AlphaFold DB): free
+   - Answer: AlphaFold Server / ESMFold: free for academic use; large models on cloud GPUs: costs vary widely by provider, model size, and job length (check provider pricing); precomputed databases (AlphaFold DB): free download
 
 ---
 
