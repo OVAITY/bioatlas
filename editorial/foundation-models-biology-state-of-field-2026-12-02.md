@@ -113,11 +113,11 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 #### **Genomic Variant Effect Prediction**
 
 **What works:**
-- **Nucleotide Transformer** (up to 2.5B parameters, trained on 3,202 human genomes and 850 multi-species genomes) improves variant prioritization and regulatory-element prediction even with limited task-specific data [Dalla-Torre et al., bioRxiv 2023, DOI: 10.1101/2023.01.11.523679].
+- **Nucleotide Transformer** (up to 2.5B parameters, trained on 3,202 human genomes and 850 multi-species genomes) improves variant prioritization and regulatory-element prediction even with limited task-specific data [Dalla-Torre et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02523-z].
 - **Enformer** (2021) predicts gene expression from DNA sequence and ranks noncoding variants by predicted expression change; validated on eQTL (expression quantitative trait loci) datasets [Avsec et al., Nature Methods 2021, DOI: 10.1038/s41592-021-01252-x].
 
 **Evidence:**
-- Nucleotide Transformer matched or outperformed specialized methods on 11 of 18 genomic tasks when using embeddings directly (zero-shot), and 15 of 18 after fine-tuning [Dalla-Torre et al., bioRxiv 2023, DOI: 10.1101/2023.01.11.523679]
+- Nucleotide Transformer matched or outperformed specialized methods on 11 of 18 genomic tasks when using embeddings directly (zero-shot), and 15 of 18 after fine-tuning [Dalla-Torre et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02523-z]
 
 **Limitations:**
 - **Noncoding variants** in regions with weak evolutionary constraint are harder to interpret
@@ -270,11 +270,11 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 
 ---
 
-#### **Nucleotide Transformer (2023)**
+#### **Nucleotide Transformer (2024)**
 
 **Architecture:** Transformer encoder (up to 2.5B parameters, various model sizes: 50M-2.5B) trained on either 3,202 diverse human genomes OR 850 genomes from multiple species  
 **Developer:** InstaDeep, NVIDIA  
-**Reference:** [Dalla-Torre et al., bioRxiv 2023, DOI: 10.1101/2023.01.11.523679] — **Status:** Preprint as of Dec 2026
+**Reference:** [Dalla-Torre et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02523-z]
 
 **Use Cases:**
 - Variant-effect prediction (pathogenicity scoring, eQTL prioritization)
@@ -282,7 +282,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 - Genomic-sequence representation learning for downstream tasks (e.g., fine-tuning on disease-specific variants)
 
 **Strengths:**
-- **Transfer learning:** Pretrained embeddings improve performance on 11 of 18 genomic tasks without fine-tuning; 15 of 18 after fine-tuning [Dalla-Torre et al., bioRxiv 2023]
+- **Transfer learning:** Pretrained embeddings improve performance on 11 of 18 genomic tasks without fine-tuning; 15 of 18 after fine-tuning [Dalla-Torre et al., Nature Methods 2024]
 - **Attention on regulatory elements:** Models learn to attend to key genomic features (enhancers, TF binding sites) without supervision
 - **Multi-species model available:** 850-genome model generalizes across species (human, mouse, zebrafish, etc.)
 
@@ -292,7 +292,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 - **Tissue specificity not modeled:** Predictions are genome-wide; tissue-specific regulatory logic requires task-specific fine-tuning
 
 **Evidence:**
-- Benchmarked on 18 genomic tasks: matched or exceeded domain-specific models on variant-effect prediction, histone modification prediction, and enhancer classification [Dalla-Torre et al., bioRxiv 2023]
+- Benchmarked on 18 genomic tasks: matched or exceeded domain-specific models on variant-effect prediction, histone modification prediction, and enhancer classification [Dalla-Torre et al., Nature Methods 2024]
 
 ---
 
@@ -367,7 +367,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 | **RoseTTAFold All-Atom** | Mar 2024 | Peer-reviewed (Science 2024) | Unified biomolecular prediction; designed functional heme binder (crystal structure validated) |
 | **scGPT** | Feb 2024 | Peer-reviewed (Nature Methods 2024) | 33M-cell single-cell foundation model; 93% cell-type annotation accuracy |
 | **Geneformer** | May 2023 | Peer-reviewed (Nature 2023) | 30M-cell model; interpretable attention; cardiomyopathy target validation |
-| **Nucleotide Transformer** | Jan 2023 | Preprint (bioRxiv 2023) | 2.5B-parameter DNA model; transfer learning for variant prioritization |
+| **Nucleotide Transformer** | Nov 2024 | Journal (Nature Methods 2024) | 2.5B-parameter DNA model; transfer learning for variant prioritization |
 
 ### What Still Needs Validation
 

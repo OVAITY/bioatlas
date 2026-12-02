@@ -5796,6 +5796,57 @@ window.DATA = {
 "Confidence (1-5)": null,
 "Personal notes": null,
 "Source URL": "https://www.nist.gov/artificial-intelligence"
+},
+{
+"ID": 342,
+"Term": "Transfer Learning",
+"Acronym": null,
+"Domain": "AI & Computational Research",
+"Level": "Core",
+"Definition": "A machine learning approach that leverages knowledge gained from training on a large general dataset and applies it to solve a specific task with limited task-specific data.",
+"Why it matters": "Most biological tasks have limited labeled data. Transfer learning enables models pretrained on millions of unlabeled sequences to be fine-tuned with just hundreds of labeled examples.",
+"Example": "Geneformer, pretrained on 30 million cells, fine-tunes on 500 labeled cells to predict disease states.",
+"Related concepts": "Foundation model, Self-supervised learning, Fine-tuning, Embedding",
+"Common confusion": "Transfer learning is not the same as fine-tuning; it encompasses the entire pretrain-then-adapt paradigm.",
+"Priority": "Essential",
+"Status": "Published",
+"Confidence (1-5)": 5,
+"Personal notes": null,
+"Source URL": "https://www.nature.com/articles/s41586-023-06139-9"
+},
+{
+"ID": 343,
+"Term": "Self-Supervised Learning",
+"Acronym": null,
+"Domain": "AI & Computational Research",
+"Level": "Core",
+"Definition": "A training objective that generates labels from the data's own structure, enabling models to learn from vast unlabeled datasets without manual annotation.",
+"Why it matters": "Biological data is abundant but sparsely labeled. Self-supervised learning exploits unlabeled data to learn biologically meaningful representations.",
+"Example": "ESM-2 trained via masked language modeling: predict hidden amino acids from context. The learned embeddings capture protein structure and function.",
+"Related concepts": "Transfer learning, Foundation model, Masked language modeling, Embedding",
+"Common confusion": "Self-supervised learning is not unsupervised; it uses data-derived labels rather than human annotations.",
+"Priority": "Essential",
+"Status": "Published",
+"Confidence (1-5)": 5,
+"Personal notes": null,
+"Source URL": "https://www.science.org/doi/10.1126/science.ade2574"
+},
+{
+"ID": 344,
+"Term": "Protein Language Model",
+"Acronym": null,
+"Domain": "AI & Computational Research",
+"Level": "Applied",
+"Definition": "A transformer-based foundation model pretrained on large protein sequence corpora using self-supervised learning, producing embeddings that capture protein structure, function, and evolutionary context.",
+"Why it matters": "Protein language models enable breakthrough performance in structure prediction, protein design, and variant effect prediction, accelerating drug discovery and precision medicine.",
+"Example": "ESM-2, trained on 250 million sequences, predicts enzyme function with 93% accuracy after fine-tuning on 15,000 labeled examples.",
+"Related concepts": "Foundation model, Transfer learning, Self-supervised learning, Transformer, Embedding",
+"Common confusion": "Protein language models are not just sequence aligners; they learn deep functional and structural representations.",
+"Priority": "High",
+"Status": "Published",
+"Confidence (1-5)": 5,
+"Personal notes": null,
+"Source URL": "https://www.science.org/doi/10.1126/science.ade2574"
 }
 ],
 "methodologies": [
@@ -7345,7 +7396,7 @@ window.DATA = {
 }
 ],
 "meta": {
-"glossaryCount": 341,
+"glossaryCount": 344,
 "methodologyCount": 64,
 "stageCount": 8
 }
