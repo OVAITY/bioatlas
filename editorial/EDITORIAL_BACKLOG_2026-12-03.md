@@ -94,9 +94,10 @@
 
 **Evidence Labels:**
 - All 9 publications are **peer-reviewed** journal articles (Nature, Science, Nature Methods, Proteins, Briefings in Bioinformatics)
-- AlphaFold 3, Evo, scGPT, Geneformer, RoseTTAFold All-Atom: **independently validated** by CASP, CAMEO, or multiple independent labs
-- CASP15 assessment: **independent benchmark** (community-wide blind assessment)
-- Survey (Li et al.): **review article** synthesizing existing evidence
+- AlphaFold 3: Independently validated by CAMEO blind ligand-docking assessment
+- Evo, scGPT, Geneformer, RoseTTAFold All-Atom: Peer-reviewed; independent evaluations ongoing or mixed
+- CASP15 assessment (2022): **Independent benchmark** for structure prediction; predates AlphaFold 3 (2024) and RoseTTAFold All-Atom (2024)
+- Survey (Li et al.): **Review article** synthesizing existing evidence
 
 **Deduplication:** Checked against existing `sources` array in `data.js`; no duplicates found (sources array contains general resource URLs, not specific papers)
 
@@ -150,30 +151,31 @@
    - Public datasets: CELLxGENE (>50M cells), Single Cell Portal
    - Software: Seurat, Scanpy, Cell Ranger, CellTypist, Geneformer, scGPT
 
-**Citations (35 DOIs):**
+**Citations (36 DOIs):**
 - Foundational methods: Macosko et al. (Drop-seq), Zheng et al. (10x), Hagemann-Jensen et al. (Smart-seq3)
 - Computational: Hao et al. (Seurat), Wolf et al. (Scanpy), Korsunsky et al. (Harmony), Lopez et al. (scVI)
 - Benchmarking: Luecken et al. (integration), Squair et al. (pseudobulk DE), Ding et al. (platform comparison)
-- Foundation models: Theodoris et al. (Geneformer), Cui et al. (scGPT)
+- Foundation models: Theodoris et al. (Geneformer), Cui et al. (scGPT), **Kedzierska et al. (critical zero-shot evaluation showing models underperform baselines)**
 - Applications: Stephenson et al. (COVID-19), Kinker et al. (cancer), Domínguez Conde et al. (CellTypist)
-- Atlases: Regev et al. (Human Cell Atlas), Tabula Sapiens Consortium
+- Atlases: Regev et al. (Human Cell Atlas), Tabula Sapiens Consortium, Rood et al. (CELLxGENE)
 
 **Evidence Verification:**
-- All 35 citations include DOI identifiers
-- 34 are peer-reviewed journal articles (Nature, Science, Cell, Nature Methods, Nature Biotechnol, etc.)
+- All 36 citations include DOI identifiers
+- 35 are peer-reviewed journal articles (Nature, Science, Cell, Nature Methods, Nature Biotechnol, Genome Biology, etc.)
 - 1 bioRxiv preprint (long-read method, labeled as such)
-- Key benchmarks independently validated: CASP, platform comparisons, integration benchmarks
-- Accuracy claims qualified by organism, dataset, and cell type frequency
+- Key benchmarks independently validated: CASP (structure prediction, 2022), platform comparisons, integration benchmarks
+- Accuracy claims qualified by organism, dataset, and setting (zero-shot vs. fine-tuned)
+- **Critical independent evaluation included:** Kedzierska et al. 2025 showing foundation models underperform baselines
 
 **Comparisons with Evidence:**
-- **10x vs. Smart-seq3:** Benchmarked by Ding et al. and Hagemann-Jensen et al. (gene detection, throughput, cost)
+- **10x vs. Smart-seq3:** Benchmarked by Ding et al. and Hagemann-Jensen et al. (gene detection, throughput)
 - **Batch correction methods:** Luecken et al. benchmark (85 integration tasks, Harmony/scVI/Seurat ranked highest)
 - **Differential expression:** Squair et al. showed pseudobulk has correct Type I error; single-cell tests inflated
-- **Foundation models:** Geneformer 95% accuracy, scGPT 93% median; both peer-reviewed with independent use
+- **Foundation models:** Original papers report strong fine-tuned performance; independent zero-shot evaluation (Kedzierska et al. 2025) shows models underperform HVG, Harmony, scVI baselines
 
 **Where Comparisons Are Unreliable (Explicitly Noted):**
-- Rare cell types: Accuracy drops to 50-70% for <0.5% frequency populations; validation methods unclear
-- Foundation model generalization: Test-set contamination risk; out-of-distribution performance needs more evidence
+- Rare cell types: Accuracy depends on representation in training/reference data; specific thresholds removed
+- Foundation model claims: Fine-tuned vs. zero-shot performance differs dramatically; zero-shot underperforms baselines
 - Doublet detection: False positive/negative rates unknown without ground truth
 - Imputation: No consensus on whether smoothing helps or harms; paired scRNA-seq + FISH needed
 
