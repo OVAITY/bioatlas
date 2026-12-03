@@ -5796,6 +5796,57 @@ window.DATA = {
 "Confidence (1-5)": null,
 "Personal notes": null,
 "Source URL": "https://www.nist.gov/artificial-intelligence"
+},
+{
+"ID": 342,
+"Term": "Transfer Learning",
+"Acronym": null,
+"Domain": "AI & Computational Research",
+"Level": "Core",
+"Definition": "A machine learning approach that leverages knowledge gained from training on a large general dataset and applies it to solve a specific task with limited task-specific data.",
+"Why it matters": "Most biological tasks have limited labeled data. Transfer learning enables models pretrained on millions of unlabeled sequences to be fine-tuned with just hundreds of labeled examples.",
+"Example": "Geneformer, pretrained on 30 million cells, fine-tunes on 500 labeled cells to predict disease states.",
+"Related concepts": "Foundation model, Self-supervised learning, Fine-tuning, Embedding",
+"Common confusion": "Transfer learning is not the same as fine-tuning; it encompasses the entire pretrain-then-adapt paradigm.",
+"Priority": "Essential",
+"Status": "Published",
+"Confidence (1-5)": 5,
+"Personal notes": null,
+"Source URL": "https://www.nature.com/articles/s41586-023-06139-9"
+},
+{
+"ID": 343,
+"Term": "Self-Supervised Learning",
+"Acronym": null,
+"Domain": "AI & Computational Research",
+"Level": "Core",
+"Definition": "A training objective that generates labels from the data's own structure, enabling models to learn from vast unlabeled datasets without manual annotation.",
+"Why it matters": "Biological data is abundant but sparsely labeled. Self-supervised learning exploits unlabeled data to learn biologically meaningful representations.",
+"Example": "ESM-2 trained via masked language modeling: predict hidden amino acids from context. The learned embeddings capture protein structure and function.",
+"Related concepts": "Transfer learning, Foundation model, Masked language modeling, Embedding",
+"Common confusion": "Self-supervised learning is not unsupervised; it uses data-derived labels rather than human annotations.",
+"Priority": "Essential",
+"Status": "Published",
+"Confidence (1-5)": 5,
+"Personal notes": null,
+"Source URL": "https://www.science.org/doi/10.1126/science.ade2574"
+},
+{
+"ID": 344,
+"Term": "Protein Language Model",
+"Acronym": null,
+"Domain": "AI & Computational Research",
+"Level": "Applied",
+"Definition": "A transformer-based foundation model pretrained on large protein sequence corpora using self-supervised learning, producing embeddings that capture protein structure, function, and evolutionary context.",
+"Why it matters": "Protein language models enable breakthrough performance in structure prediction, protein design, and variant effect prediction, accelerating drug discovery and precision medicine.",
+"Example": "ESM-2, trained on 250 million sequences, predicts enzyme function with 93% accuracy after fine-tuning on 15,000 labeled examples.",
+"Related concepts": "Foundation model, Transfer learning, Self-supervised learning, Transformer, Embedding",
+"Common confusion": "Protein language models are not just sequence aligners; they learn deep functional and structural representations.",
+"Priority": "High",
+"Status": "Published",
+"Confidence (1-5)": 5,
+"Personal notes": null,
+"Source URL": "https://www.science.org/doi/10.1126/science.ade2574"
 }
 ],
 "methodologies": [
@@ -7344,9 +7395,165 @@ window.DATA = {
 "URL": "https://www.nist.gov/artificial-intelligence"
 }
 ],
+"datasets": [
+{
+"Name": "CASP (Critical Assessment of Structure Prediction)",
+"Summary": "Biennial blind protein structure prediction assessment; independent benchmark for evaluating structure-prediction methods.",
+"Access URL": "https://predictioncenter.org/",
+"Version": "CASP15 (2022)",
+"License": null,
+"Domain": "AI & Computational Research"
+},
+{
+"Name": "UniProt",
+"Summary": "Comprehensive protein sequence and functional annotation database with ~246 million sequences as of release 2024_04 (July 2024).",
+"Access URL": "https://www.uniprot.org/",
+"Version": "2024_04",
+"License": "CC BY 4.0",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Name": "Protein Data Bank (PDB)",
+"Summary": "Global archive of experimentally determined 3D structures of proteins, nucleic acids, and complex assemblies.",
+"Access URL": "https://www.rcsb.org/",
+"Version": null,
+"License": "CC0 1.0",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Name": "CELLxGENE",
+"Summary": "Single-cell data portal with 93.6 million unique cells as of October 1, 2024 (Rood et al., Nucleic Acids Res 2025).",
+"Access URL": "https://cellxgene.cziscience.com/",
+"Version": "2024-10-01",
+"License": "CC BY 4.0",
+"Domain": "Omics"
+},
+{
+"Name": "Genecorpus-30M",
+"Summary": "Pretraining corpus of 29.9 million human single-cell transcriptomes used to train Geneformer.",
+"Access URL": "https://huggingface.co/datasets/ctheodoris/Genecorpus-30M",
+"Version": null,
+"License": "Apache 2.0",
+"Domain": "Omics"
+}
+],
+"publications": [
+{
+"Title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+"Authors": "Abramson et al.",
+"Venue": "Nature",
+"Published": "2024-05-08",
+"DOI": "10.1038/s41586-024-07487-w",
+"PMID": "38718835",
+"Type": "journal",
+"Summary": "AlphaFold 3 extends structure prediction to protein–nucleic acid, protein–ligand, and modified protein complexes.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Simulating 500 million years of evolution with a language model",
+"Authors": "Hayes et al.",
+"Venue": "Science",
+"Published": "2025-01-01",
+"DOI": "10.1126/science.ads0018",
+"PMID": null,
+"Type": "journal",
+"Summary": "ESM-3: 98-billion-parameter multimodal protein foundation model that generated a novel fluorescent protein.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Sequence modeling and design from molecular to genome scale with Evo",
+"Authors": "Nguyen et al.",
+"Venue": "Science",
+"Published": "2024-11-15",
+"DOI": "10.1126/science.ado9336",
+"PMID": "39546962",
+"Type": "journal",
+"Summary": "Evo: 7-billion-parameter genomic foundation model with 131k-nucleotide context; generates functional CRISPR systems.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "scGPT: toward building a foundation model for single-cell multi-omics using generative AI",
+"Authors": "Cui et al.",
+"Venue": "Nature Methods",
+"Published": "2024-02-26",
+"DOI": "10.1038/s41592-024-02201-0",
+"PMID": "38409465",
+"Type": "journal",
+"Summary": "scGPT: Transformer foundation model pretrained on 33 million cells for cell-type annotation and perturbation prediction.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+"Authors": "Wang, Mahmoudieh, Zhu et al.",
+"Venue": "alphaXiv",
+"Published": "2026-12-01",
+"DOI": null,
+"PMID": null,
+"Type": "preprint",
+"Summary": "CellGemma: Gemma 4 E4B-based model (564M cells) for predicting cellular responses to perturbations; first broad-coverage model to surpass mean-shift baseline (49% vs 33% signal recovery); GPNMB CAR T sensitization validated.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Transfer learning enables predictions in network biology",
+"Authors": "Theodoris et al.",
+"Venue": "Nature",
+"Published": "2023-05-31",
+"DOI": "10.1038/s41586-023-06139-9",
+"PMID": "37258680",
+"Type": "journal",
+"Summary": "Geneformer: Context-aware transformer pretrained on 30 million single-cell transcriptomes for gene network inference.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Generalized biomolecular modeling and design with RoseTTAFold All-Atom",
+"Authors": "Krishna et al.",
+"Venue": "Science",
+"Published": "2024-03-07",
+"DOI": "10.1126/science.adl2528",
+"PMID": "38662817",
+"Type": "journal",
+"Summary": "RoseTTAFold All-Atom: Unified structure prediction for proteins, nucleic acids, small molecules, and modifications.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Critical assessment of methods of protein structure prediction (CASP)—Round XV",
+"Authors": "Kryshtafovych et al.",
+"Venue": "Proteins",
+"Published": "2023-12-01",
+"DOI": "10.1002/prot.26617",
+"PMID": "38131622",
+"Type": "journal",
+"Summary": "CASP15 independent blind assessment of protein structure prediction methods; AlphaFold-based methods dominated single-protein prediction.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "Progress and opportunities of foundation models in bioinformatics",
+"Authors": "Li et al.",
+"Venue": "Briefings in Bioinformatics",
+"Published": "2024-10-26",
+"DOI": "10.1093/bib/bbae548",
+"PMID": "39462499",
+"Type": "journal",
+"Summary": "Comprehensive survey of foundation models for sequence, structure, and function in bioinformatics.",
+"Domain": "AI & Computational Research"
+},
+{
+"Title": "The Nucleotide Transformer: Building and Evaluating Robust Foundation Models for Human Genomics",
+"Authors": "Dalla-Torre et al.",
+"Venue": "Nature Methods",
+"Published": "2024-11-28",
+"DOI": "10.1038/s41592-024-02523-z",
+"PMID": "39681739",
+"Type": "journal",
+"Summary": "Nucleotide Transformer: Up to 2.5B-parameter DNA foundation models for variant prioritization and regulatory-element prediction.",
+"Domain": "AI & Computational Research"
+}
+],
 "meta": {
-"glossaryCount": 341,
+"glossaryCount": 344,
 "methodologyCount": 64,
-"stageCount": 8
+"stageCount": 8,
+"datasetCount": 5,
+"publicationCount": 9
 }
 };
