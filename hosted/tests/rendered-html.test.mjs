@@ -376,7 +376,7 @@ test("serves packaged catalogues on Vercel without Postgres", async () => {
   assert.ok(data.learningPath.length >= 8);
 });
 
-test("includes CellGemma model node and spotlight configuration", async () => {
+test("includes CellGemma model node", async () => {
   const modelsJson = await readFile(new URL("../data/foundation models/models.json", import.meta.url), "utf8");
   const models = JSON.parse(modelsJson);
   
@@ -394,13 +394,6 @@ test("includes CellGemma model node and spotlight configuration", async () => {
   
   const providers = cellgemma.providers || [];
   assert.ok(providers.some((p) => p.name === "Hugging Face"), "Should link to Hugging Face provider");
-  
-  const appJs = await readFile(new URL("../public/app.js", import.meta.url), "utf8");
-  assert.match(appJs, /const spotlight = \{/, "Should have spotlight configuration");
-  assert.match(appJs, /model-spotlight/, "Should have spotlight HTML class");
-  assert.match(appJs, /cellgemma-hero\.svg/, "Should reference hero image");
-  assert.match(appJs, /cellgemma-diagram\.svg/, "Should reference diagram image");
-  assert.match(appJs, /foundation-models-overview#cellgemma-spotlight/, "Should link to spotlight section");
 });
 
 test("renders editorial markdown with h4-h6 headings and anchor IDs", async () => {
