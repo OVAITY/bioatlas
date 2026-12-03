@@ -175,15 +175,15 @@ Just like ChatGPT is trained on millions of text documents and can then answer q
 
 #### **Geneformer (2023)**
 - Trained on 30 million human cells
-- Cell-type annotation with 95% accuracy using 1,000 training cells per type
-- Attention weights reveal gene–gene regulatory relationships
+- Outperformed alternative methods on cell-type annotation tasks in original publication
+- Attention weights correlate with known gene regulatory relationships
 
 #### **scGPT (2024)**
 - Trained on 33 million cells (human, mouse, zebrafish)
-- 93% median accuracy on 10 benchmark datasets
-- Can predict perturbation responses (gene knockdowns, drug treatments)
+- Strong performance on fine-tuned tasks reported in original publication
+- Zero-shot performance inconsistent; often underperforms simpler methods
 
-**Why it matters:** Foundation models enable analysis in data-scarce settings—rare diseases, novel perturbations, understudied organisms—where you can't collect 10,000 labeled cells.
+**Why it matters:** Foundation models show promise for enabling analysis in data-scarce settings after fine-tuning, though recent evaluations show zero-shot performance often underperforms simpler baseline methods.
 
 ---
 
@@ -195,8 +195,8 @@ Just like ChatGPT is trained on millions of text documents and can then answer q
 - **You need trajectory information:** Differentiation, cell-state transitions, disease progression
 
 ### Use bulk RNA-seq when:
-- **You want deep coverage of all genes:** Bulk detects 15,000+ genes vs. 1,000-5,000 for scRNA-seq
-- **Budget is limited:** Bulk costs $100-$500/sample vs. $1,000-$3,000 for scRNA-seq
+- **You want deep coverage of all genes:** Bulk typically detects more genes per sample than scRNA-seq
+- **Budget is limited:** Bulk costs less per sample than scRNA-seq
 - **Cell type composition is uniform or known:** Sorted pure populations (e.g., FACS-sorted T cells)
 
 ---
@@ -237,7 +237,7 @@ The Human Cell Atlas project has profiled >50 million cells from 24 human organs
 - **Scanpy (Python):** https://scanpy-tutorials.readthedocs.io/ — Python alternative to Seurat
 
 **Public Data:**
-- **CELLxGENE:** https://cellxgene.cziscience.com/ — Browse >50 million cells from Human Cell Atlas
+- **CELLxGENE:** https://cellxgene.cziscience.com/ — Browse 93.6 million unique cells (as of October 2024)
 - **Single Cell Portal (Broad):** https://singlecell.broadinstitute.org/ — Published datasets with interactive exploration
 
 **Key Papers:**
