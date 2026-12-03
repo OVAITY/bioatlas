@@ -2,11 +2,39 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
+}
+
+function parseHeading(level: number, text: string): string {
+  const idMatch = text.match(/\{#([a-zA-Z0-9_-]+)\}\s*$/);
+  let id: string;
+  let cleanText: string;
+  
+  if (idMatch) {
+    id = idMatch[1];
+    cleanText = text.replace(/\s*\{#[a-zA-Z0-9_-]+\}\s*$/, '').trim();
+  } else {
+    cleanText = text.trim();
+    id = slugify(cleanText);
+  }
+  
+  return `<h${level} id="${id}">${cleanText}</h${level}>`;
+}
+
 function parseMarkdown(md: string) {
   const html = md
-    .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-    .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-    .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+    .replace(/^###### (.*$)/gim, (_, text) => parseHeading(6, text))
+    .replace(/^##### (.*$)/gim, (_, text) => parseHeading(5, text))
+    .replace(/^#### (.*$)/gim, (_, text) => parseHeading(4, text))
+    .replace(/^### (.*$)/gim, (_, text) => parseHeading(3, text))
+    .replace(/^## (.*$)/gim, (_, text) => parseHeading(2, text))
+    .replace(/^# (.*$)/gim, (_, text) => parseHeading(1, text))
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/```[\s\S]*?```/g, (match) => `<pre><code>${match.slice(3, -3)}</code></pre>`)
@@ -35,6 +63,9 @@ export default function Page() {
     .content-wrapper h1 { font-size: 2.5rem; margin-top: 2rem; margin-bottom: 1rem; font-weight: 700; }
     .content-wrapper h2 { font-size: 1.8rem; margin-top: 2.5rem; margin-bottom: 0.8rem; font-weight: 600; border-bottom: 2px solid #ddd; padding-bottom: 0.3rem; }
     .content-wrapper h3 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.6rem; font-weight: 600; }
+    .content-wrapper h4 { font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
+    .content-wrapper h5 { font-size: 1.1rem; margin-top: 1.2rem; margin-bottom: 0.4rem; font-weight: 600; }
+    .content-wrapper h6 { font-size: 1rem; margin-top: 1rem; margin-bottom: 0.4rem; font-weight: 600; }
     .content-wrapper p { margin-bottom: 1rem; }
     .content-wrapper ul { margin-left: 1.5rem; margin-bottom: 1rem; }
     .content-wrapper code { background: #f5f5f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-size: 0.9em; font-family: monospace; }

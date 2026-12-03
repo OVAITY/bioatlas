@@ -2,11 +2,39 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
+}
+
+function parseHeading(level: number, text: string): string {
+  const idMatch = text.match(/\{#([a-zA-Z0-9_-]+)\}\s*$/);
+  let id: string;
+  let cleanText: string;
+  
+  if (idMatch) {
+    id = idMatch[1];
+    cleanText = text.replace(/\s*\{#[a-zA-Z0-9_-]+\}\s*$/, '').trim();
+  } else {
+    cleanText = text.trim();
+    id = slugify(cleanText);
+  }
+  
+  return `<h${level} id="${id}">${cleanText}</h${level}>`;
+}
+
 function parseMarkdown(md: string) {
   const html = md
-    .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-    .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-    .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+    .replace(/^###### (.*$)/gim, (_, text) => parseHeading(6, text))
+    .replace(/^##### (.*$)/gim, (_, text) => parseHeading(5, text))
+    .replace(/^#### (.*$)/gim, (_, text) => parseHeading(4, text))
+    .replace(/^### (.*$)/gim, (_, text) => parseHeading(3, text))
+    .replace(/^## (.*$)/gim, (_, text) => parseHeading(2, text))
+    .replace(/^# (.*$)/gim, (_, text) => parseHeading(1, text))
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')
     .replace(/```[\s\S]*?```/g, (match) => `<pre><code>${match.slice(3, -3)}</code></pre>`)

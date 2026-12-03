@@ -402,3 +402,23 @@ test("includes CellGemma model node and spotlight configuration", async () => {
   assert.match(appJs, /cellgemma-diagram\.svg/, "Should reference diagram image");
   assert.match(appJs, /foundation-models-overview#cellgemma-spotlight/, "Should link to spotlight section");
 });
+
+test("renders editorial markdown with h4-h6 headings and anchor IDs", async () => {
+  const foundationModelsPage = await readFile(new URL("../app/models/foundation-models-overview/page.tsx", import.meta.url), "utf8");
+  const foundationModelsMd = await readFile(new URL("../../editorial/foundation-models-biology-state-of-field-2026-12-02.md", import.meta.url), "utf8");
+  
+  assert.match(foundationModelsPage, /function slugify/, "Should have slugify function for auto-generating IDs");
+  assert.match(foundationModelsPage, /function parseHeading/, "Should have parseHeading function");
+  assert.match(foundationModelsPage, /\.replace\(\/\^#### /, "Should process h4 headings");
+  assert.match(foundationModelsPage, /\.replace\(\/\^##### /, "Should process h5 headings");
+  assert.match(foundationModelsPage, /\.replace\(\/\^###### /, "Should process h6 headings");
+  assert.match(foundationModelsPage, /idMatch = text\.match/, "Should extract explicit {#id} from heading text");
+  assert.match(foundationModelsPage, /cleanText = text\.replace/, "Should remove {#id} from heading text");
+  assert.match(foundationModelsPage, /id="\$\{id\}"/, "Should output heading with id attribute");
+  
+  assert.match(foundationModelsMd, /#### \*\*Spotlight: CellGemma \(2026\)\*\* \{#cellgemma-spotlight\}/, "Markdown should have explicit anchor ID");
+  assert.match(foundationModelsMd, /####/, "Markdown should contain h4 headings");
+  
+  const h4Count = (foundationModelsMd.match(/^####\s/gm) || []).length;
+  assert.ok(h4Count >= 10, `Should have at least 10 h4 headings in markdown, found ${h4Count}`);
+});
