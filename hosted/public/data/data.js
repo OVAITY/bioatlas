@@ -7483,6 +7483,17 @@ window.DATA = {
 "Domain": "AI & Computational Research"
 },
 {
+"Title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+"Authors": "Wang, Mahmoudieh, Zhu et al.",
+"Venue": "alphaXiv",
+"Published": "2026-12-01",
+"DOI": null,
+"PMID": null,
+"Type": "preprint",
+"Summary": "CellGemma: Gemma 4 E4B-based model (564M cells) for predicting cellular responses to perturbations; first broad-coverage model to surpass mean-shift baseline (49% vs 33% signal recovery); GPNMB CAR T sensitization validated.",
+"Domain": "AI & Computational Research"
+},
+{
 "Title": "Transfer learning enables predictions in network biology",
 "Authors": "Theodoris et al.",
 "Venue": "Nature",
