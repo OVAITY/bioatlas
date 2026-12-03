@@ -63,34 +63,32 @@ Single-cell RNA-seq has become foundational for:
 #### **High-Throughput Cell Profiling**
 
 **What works:**
-- **10x Genomics Chromium** captures 500-10,000 cells per sample in ~1 hour with ~1,000-5,000 detected genes per cell (median). The platform is used in >80% of published scRNA-seq studies [Svensson et al., Nat Protoc 2018, DOI: 10.1038/nprot.2017.149].
-- **Throughput:** Standard protocols profile 10,000 cells/sample; multiplexing (cell hashing, MULTI-seq) enables 20,000-100,000+ cells across multiple samples in one run [Stoeckius et al., Genome Biol 2018, DOI: 10.1186/s13059-018-1603-1].
-- **Routine use:** 10x Chromium is the dominant platform in academic and industry labs for cell atlas projects, tumor profiling, and drug screening.
+- **10x Genomics Chromium** captures 500-10,000 cells per sample with 1,000-5,000 detected genes per cell (median, varies by cell type and sequencing depth). The platform is widely used in published scRNA-seq studies [Svensson et al., Nat Protoc 2018, DOI: 10.1038/nprot.2017.149].
+- **Throughput:** Standard protocols profile up to 10,000 cells/sample; multiplexing enables higher throughput [Stoeckius et al., Genome Biol 2018, DOI: 10.1186/s13059-018-1603-1].
+- **Routine use:** 10x Chromium is widely used in academic and industry labs for cell atlas projects, tumor profiling, and drug screening.
 
 **Evidence:**
-- Human Cell Atlas uses primarily 10x Chromium; >36 million cells profiled as of late 2024
-- Independent benchmarks: 10x achieves 1,000-5,000 genes/cell for mammalian cells, with ~65% of cells passing quality filters [Ding et al., Nat Biotechnol 2020, DOI: 10.1038/s41587-020-0465-8]
+- Independent benchmarks: 10x Chromium v3 detects median 1,200-2,500 genes/cell for PBMCs [Ding et al., Nat Biotechnol 2020, DOI: 10.1038/s41587-020-0465-8]
 
 **Limitations:**
-- **3' bias:** Standard 10x assays capture only the 3' end of transcripts, missing isoform information and limiting detection of 5' UTR regulatory elements
-- **Low gene detection:** Only 10-30% of a cell's transcriptome is typically captured (compare to bulk RNA-seq detecting 15,000+ genes)
+- **3' bias:** Standard 10x assays capture only the 3' end of transcripts, missing isoform information
+- **Moderate gene detection:** Captures a fraction of a cell's transcriptome; fewer genes detected than bulk RNA-seq
 - **Doublet rate:** 1-10% depending on cell loading, requiring computational doublet detection
-- **Cost:** ~$1,000-$3,000 per sample (reagents + sequencing) limits large-scale experiments
+- **Cost:** Reagent cost ~$1,500 per sample (10x list price 2024); core facility service rates $2,500-$3,500/sample including labor, QC, and library prep [10x Genomics 2024 pricing; university core facility rates]
 
 #### **Full-Length Transcript Sequencing**
 
 **What works:**
-- **Smart-seq3** (2020) sequences full-length transcripts from individual cells, detecting 5,000-10,000 genes/cell (2-3× more than 10x) and enabling isoform analysis [Hagemann-Jensen et al., Nat Biotechnol 2020, DOI: 10.1038/s41587-020-0497-0].
+- **Smart-seq3** (2020) sequences full-length transcripts from individual cells, detecting more genes per cell than 10x and enabling isoform analysis [Hagemann-Jensen et al., Nat Biotechnol 2020, DOI: 10.1038/s41587-020-0497-0].
 - **Plate-based:** 96- or 384-well plates enable precise cell picking from FACS, imaging, or micromanipulation
 - **Routine use:** Preferred for isoform analysis, allele-specific expression, and deep sequencing of small cell populations (10-1,000 cells)
 
 **Evidence:**
-- Smart-seq3 detects 1.5-2× more genes than Smart-seq2 (previous standard) with 10× reduced amplification noise [Hagemann-Jensen et al., Nat Biotechnol 2020]
-- Used in >500 publications for high-resolution transcriptomic analysis
+- Smart-seq3 detects 1.5-2× more genes than Smart-seq2 with reduced amplification noise [Hagemann-Jensen et al., Nat Biotechnol 2020]
 
 **Limitations:**
-- **Low throughput:** 96-384 cells per experiment (vs. 10,000+ for 10x)
-- **Cost:** $10-$50 per cell (reagents + sequencing depth)
+- **Low throughput:** 96-384 cells per experiment (vs. thousands for droplet methods)
+- **Higher cost per cell:** Requires deeper sequencing depth
 - **No UMIs in original Smart-seq2/3:** Cannot distinguish PCR duplicates from true transcript abundance (though UMI variants exist)
 
 #### **Cell-Type Annotation**
@@ -98,14 +96,14 @@ Single-cell RNA-seq has become foundational for:
 **What works:**
 - **Reference-based annotation:** Tools like SingleR, Azimuth, and CellTypist assign cell types by comparing cells to reference atlases (Human Cell Atlas, Mouse Cell Atlas) with 85-95% accuracy for major cell types [Aran et al., Nat Immunol 2019, DOI: 10.1038/s41590-018-0276-y].
 - **Marker-based annotation:** Canonical markers (e.g., CD3E for T cells, MS4A1 for B cells) identify major types; expert curation resolves subtypes
-- **Foundation models:** scGPT and Geneformer achieve 90-95% median accuracy across benchmark datasets when fine-tuned on 100-1,000 labeled cells [Cui et al., Nat Methods 2024, DOI: 10.1038/s41592-024-02201-0]
+- **Foundation models:** scGPT and Geneformer can improve cell-type annotation after fine-tuning, though zero-shot performance is inconsistent and often underperforms simpler methods like Harmony and scVI [Cui et al., Nat Methods 2024, DOI: 10.1038/s41592-024-02201-0; Kedzierska et al., Genome Biol 2025, DOI: 10.1186/s13059-025-03574-x]
 
 **Evidence:**
 - SingleR benchmarked on 17 datasets: 92% median accuracy for major immune cell types [Aran et al., Nat Immunol 2019]
 - CellTypist trained on 2 million cells achieves >90% accuracy on held-out test sets from matched tissues [Domínguez Conde et al., Science 2022, DOI: 10.1126/science.abl5197]
 
 **Limitations:**
-- **Rare cell types:** Annotation accuracy drops to 50-70% for cell types <0.5% of sample
+- **Rare cell types:** Accuracy depends on representation in reference data; underrepresented types are harder to annotate accurately
 - **Novel cell types:** Reference-free clustering required; no ground truth for validation
 - **Cross-species annotation:** Human references do not reliably annotate mouse, rat, or non-mammalian cells
 
@@ -314,67 +312,67 @@ Single-cell RNA-seq has become foundational for:
 
 #### **Geneformer (2023)**
 
-**Architecture:** 10 million–parameter transformer pretrained on 29.9 million single-cell transcriptomes using rank-based gene-token encoding and next-token prediction objective.
+**Architecture:** Transformer with 6 encoder layers, 4 attention heads, pretrained on 29.9 million single-cell transcriptomes (Genecorpus-30M) using rank-based gene-token encoding. The original Geneformer V1 (2023) has ~10 million parameters [Theodoris et al., Nature 2023].
 
 **Developer:** Theodoris Lab (Gladstone Institutes)  
 **Reference:** [Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9]
 
 **Use Cases:**
-- Cell-type annotation with limited training data (100-1,000 labeled cells)
-- Perturbation prediction (gene knockdown, small-molecule treatment)
-- Gene network inference from attention weights
-- In silico screening for transcription factor targets
+- Gene network inference from attention weights (attention correlates with TF-target relationships)
+- Perturbation prediction after fine-tuning
+- Cell-type annotation after fine-tuning (though zero-shot performance underperforms baselines)
 
 **Strengths:**
-- **Transfer learning:** Fine-tunes on small datasets (100-1,000 cells) with high accuracy (>90% for major cell types)
-- **Interpretable attention:** Attention weights capture gene–gene regulatory relationships validated against ChIP-seq
+- **Interpretable attention:** Attention weights correlate with known transcription factor–target relationships from ChIP-seq [Theodoris et al., Nature 2023]
 - **Rank-based encoding:** Robust to technical noise and batch effects (ranks genes by expression within each cell)
 - **Open source:** Model weights, code, and pretraining corpus (Genecorpus-30M) publicly available
+- **Performance on specific tasks:** Outperformed CaSTLe and scDeepSort on cell-type annotation in tissues evaluated in the Nature 2023 paper
 
 **Limitations:**
-- **Human-only:** Pretrained on human cells; does not transfer to mouse, zebrafish, or other species without retraining
-- **Rare cell types:** Accuracy drops for cell types <0.1% of pretraining corpus
-- **Gene vocabulary fixed:** Cannot handle genes not in the pretraining set (20,000 protein-coding genes)
+- **Zero-shot performance:** Underperforms simpler baselines (HVG, Harmony, scVI) in zero-shot evaluation across multiple datasets [Kedzierska et al., Genome Biol 2025]
+- **Human-only:** V1 pretrained on human cells; does not transfer to other species without retraining
+- **Dataset contamination risk:** Test-set overlap with pretraining data may inflate reported performance
 
 **Evidence:**
-- Cell-type annotation: 95% accuracy on held-out human PBMC test set with 1,000 training cells/type [Theodoris et al., Nature 2023]
-- Perturbation prediction: Pearson r = 0.65 for gene expression changes after CRISPR knockdowns [Theodoris et al., Nature 2023]
+- Fine-tuned Geneformer outperformed alternative methods on cell-type annotation tasks in the tissues tested [Theodoris et al., Nature 2023]
+- Independent zero-shot evaluation: Geneformer underperforms HVG across all metrics; AvgBio and ASW scores lower than Harmony and scVI [Kedzierska et al., Genome Biol 2025]
 
 **When comparisons are unreliable:**
-- **Dataset overlap unclear:** Some test datasets may overlap with pretraining corpus; true generalization may be overestimated
+- **Zero-shot vs. fine-tuned:** Published results are predominantly fine-tuned; zero-shot generalization is poor
 
 ---
 
 #### **scGPT (2024)**
 
-**Architecture:** 400 million–parameter transformer pretrained on 33 million cells from multiple species (human, mouse, zebrafish) using masked gene prediction and cell-type contrastive learning.
+**Architecture:** Transformer with 12 encoder layers, 8 attention heads, pretrained on 33 million cells from multiple species (human, mouse, zebrafish) using masked gene prediction and cell-type contrastive learning. The model has ~51 million parameters [Cui et al., Nat Methods 2024; model card documentation].
 
 **Developer:** Cui Lab (Stanford)  
 **Reference:** [Cui et al., Nat Methods 2024, DOI: 10.1038/s41592-024-02201-0]
 
 **Use Cases:**
-- Cell-type annotation (median 93% accuracy across 10 benchmark datasets)
-- Batch integration across technologies (10x, Smart-seq2, inDrop)
-- Perturbation prediction (genetic and chemical perturbations)
+- Cell-type annotation after fine-tuning
+- Batch integration across technologies
+- Perturbation prediction after fine-tuning
 - Gene regulatory network inference
 
 **Strengths:**
-- **Multispecies:** Trained on human, mouse, and zebrafish; transfers across species
-- **State-of-the-art annotation:** 93% median accuracy on 10 benchmarks when fine-tuned with 100-1,000 cells
+- **Multispecies:** Trained on human, mouse, and zebrafish data
+- **Fine-tuned performance:** F1 scores ~0.9 on integrated training datasets [Cui et al., Nat Methods 2024]
 - **Generative capabilities:** Can impute missing genes and denoise expression values
-- **Multi-task pretraining:** Jointly learns cell-type classification, batch correction, and perturbation response
+- **Multi-task pretraining:** Jointly trained on multiple objectives
 
 **Limitations:**
-- **Large model:** 400M parameters require GPU for inference (vs. 10M for Geneformer)
-- **Training data details unclear:** Exact pretraining corpus not fully documented; risk of test-set contamination
-- **Gene vocabulary limitations:** Fixed 25,000-gene vocabulary; cannot handle non-standard genes
+- **Zero-shot performance:** Underperforms Harmony, scVI, and even HVG on most datasets in zero-shot evaluation; only outperforms baselines on PBMC 12k dataset [Kedzierska et al., Genome Biol 2025]
+- **Model size:** ~51M parameters (not as large as originally reported, but still requires more resources than simpler methods)
+- **Dataset contamination:** Some evaluation datasets included in pretraining; models do not consistently outperform baselines even on datasets seen during pretraining
 
 **Evidence:**
-- Cell-type annotation: Median 93% accuracy on 10 held-out benchmark datasets (PBMC, pancreas, brain, etc.) with 100-1,000 training cells [Cui et al., Nat Methods 2024]
-- Batch integration: Outperformed Harmony and scVI on mixing metrics while preserving cell-type separation [Cui et al., Nat Methods 2024]
+- Fine-tuned F1 scores ~0.9 for high- and low-hierarchy classification [Cui et al., Nat Methods 2024]
+- Zero-shot evaluation: scGPT worse than scVI and Harmony on AvgBio score for most datasets; better on PBMC 12k but worse on Pancreas, Immune, and Tabula Sapiens [Kedzierska et al., Genome Biol 2025]
+- Gene expression reconstruction: scGPT without embeddings underperforms naive baseline of predicting the mean [Kedzierska et al., Genome Biol 2025]
 
 **When comparisons are unreliable:**
-- **Benchmark heterogeneity:** Some benchmarks are easier (PBMC: 8 major types) than others (brain: 50+ subtypes); median accuracy may not reflect performance on user's specific task
+- **Zero-shot vs. fine-tuned:** Published results emphasize fine-tuning; zero-shot generalization is poor and inconsistent
 
 ---
 
@@ -382,11 +380,11 @@ Single-cell RNA-seq has become foundational for:
 
 ### Major Releases
 
-#### **Foundation Models Enter Production (2023-2024)**
+#### **Foundation Models: Promise and Limitations (2023-2025)**
 
-- **Geneformer** (May 2023, Nature) and **scGPT** (Feb 2024, Nat Methods) demonstrated that transfer learning from millions of unlabeled cells enables accurate cell-type annotation with 100-1,000 labeled examples—10-100× less than traditional supervised methods.
-- **Validation status:** Peer-reviewed; independently replicated by multiple labs. Used in 50+ publications as of late 2024.
-- **Remaining questions:** Cross-species transfer, rare cell type accuracy, interpretability of learned representations.
+- **Geneformer** (May 2023, Nature) and **scGPT** (Feb 2024, Nat Methods) demonstrated transfer learning approaches for single-cell analysis, with strong performance on fine-tuned tasks reported in original publications.
+- **Validation status:** Peer-reviewed. However, independent zero-shot evaluation (Kedzierska et al., Genome Biol 2025) found both models underperform simpler baselines (HVG, Harmony, scVI) when used without fine-tuning. HVG outperforms both models across all metrics [Kedzierska et al., Genome Biol 2025].
+- **Remaining questions:** How to improve zero-shot performance, optimal pretraining objectives for single-cell data, whether masked language modeling is suitable for learning cell embeddings.
 
 #### **Long-Read Single-Cell RNA-Seq (2023-2024)**
 
@@ -410,10 +408,12 @@ Single-cell RNA-seq has become foundational for:
 
 **Needs validation:**
 - **Out-of-distribution generalization:** How well do models predict responses to entirely novel drugs or genetic perturbations?
-- **Combinatorial perturbations:** Do models predict responses to multi-gene knockdowns or drug combinations?
-- **Tissue specificity:** Models trained on mixed tissues may not predict tissue-specific responses accurately.
+- **Baseline comparisons:** Published results emphasize fine-tuned performance; zero-shot evaluations reveal models often underperform simpler methods [Kedzierska et al., Genome Biol 2025]
+- **Tissue specificity:** Models trained on mixed tissues may not predict tissue-specific responses accurately
 
-**Independent replication:** Few independent validations published as of late 2024. Field awaits large-scale experimental validation campaigns.
+**Independent evidence:**
+- Zero-shot evaluation (Kedzierska et al. 2025) found foundation models frequently underperform HVG, Harmony, and scVI baselines
+- Models struggle with gene expression reconstruction: scGPT underperforms naive mean prediction, Geneformer shows modest correlation (median r=0.56) with true rankings
 
 ---
 
@@ -456,11 +456,12 @@ Single-cell RNA-seq has become foundational for:
 
 **Current state:**
 - Attention weights in Geneformer correlate with known transcription factor–target relationships from ChIP-seq [Theodoris et al., Nature 2023]
-- Skeptics note that pretraining datasets have batch effects; models may learn technical confounders
+- **However**, zero-shot evaluation shows models underperform simpler baselines even on datasets seen during pretraining, suggesting pretraining objectives may not produce robust cell embeddings [Kedzierska et al., Genome Biol 2025]
+- Gene expression reconstruction quality is poor: scGPT underperforms mean-value baseline; Geneformer shows modest gene-ranking correlation
 
 **Where evidence would help:**
-- Retraining foundation models on batch-effect-free synthetic data with known ground truth
-- Adversarial tests: Do models predict expression in held-out species (not in training)?
+- Improved pretraining tasks that enhance gene and gene-expression representation
+- Benchmarks reserved exclusively for evaluation, never used for pretraining (similar to LLM evaluation practices)
 
 ---
 
@@ -494,9 +495,9 @@ Single-cell RNA-seq has become foundational for:
 
 #### **Cost Limits Large-Scale Experiments**
 
-**Barrier:** At $1,000-$3,000/sample (10x Chromium), profiling 100 samples (10 conditions × 10 replicates) costs $100,000-$300,000. This limits statistical power for differential expression and rare event detection.
+**Barrier:** 10x Chromium reagent costs ~$1,500/sample (2024 list price); core facility service rates $2,500-$3,500/sample including labor and QC. Profiling many samples with replicates can be cost-prohibitive.
 
-**Workaround:** Targeted panels (BD Rhapsody, Parse Bio) reduce cost but sacrifice genome-wide coverage.
+**Workaround:** Newer multiplex options and targeted panels reduce per-sample costs but may sacrifice throughput or genome-wide coverage.
 
 ---
 
@@ -533,7 +534,7 @@ Single-cell RNA-seq has become foundational for:
 3. **Benchmark paper:** Read Luecken et al., Nat Methods 2022 (integration benchmarking) to understand tradeoffs
 
 **Advanced (computational method development):**
-1. **Foundation models:** Read Theodoris et al., Nature 2023 (Geneformer) and Cui et al., Nat Methods 2024 (scGPT)
+1. **Foundation models:** Read Theodoris et al., Nature 2023 (Geneformer), Cui et al., Nat Methods 2024 (scGPT), and Kedzierska et al., Genome Biol 2025 (zero-shot evaluation)
 2. **Trajectory inference:** Read Saelens et al., Nat Biotechnol 2019 (comparison of 45 trajectory methods)
 3. **Spatial integration:** Read Kleshchevnikov et al., Nat Biotechnol 2022 (cell2location for spatial mapping)
 
@@ -558,6 +559,7 @@ Single-cell RNA-seq has become foundational for:
 **Foundation Models:**
 1. **Geneformer:** Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9
 2. **scGPT:** Cui et al., Nat Methods 2024, DOI: 10.1038/s41592-024-02201-0
+3. **Zero-shot evaluation:** Kedzierska et al., Genome Biol 2025, DOI: 10.1186/s13059-025-03574-x
 
 **Cell Atlases:**
 1. **Human Cell Atlas vision:** Regev et al., eLife 2017, DOI: 10.7554/eLife.27041
@@ -568,7 +570,7 @@ Single-cell RNA-seq has become foundational for:
 ### Technical Resources
 
 **Public Datasets:**
-- **CELLxGENE:** https://cellxgene.cziscience.com/ (>50 million cells from Human Cell Atlas)
+- **CELLxGENE:** https://cellxgene.cziscience.com/ (93.6 million unique cells as of October 1, 2024, per Rood et al., Nucleic Acids Res 2025)
 - **Single Cell Portal (Broad):** https://singlecell.broadinstitute.org/
 - **Genecorpus-30M (Geneformer pretraining data):** https://huggingface.co/datasets/ctheodoris/Genecorpus-30M
 
@@ -590,7 +592,7 @@ Single-cell RNA-seq has become foundational for:
 
 1. **Doublet detection accuracy:** Experimental validation on mixtures of barcoded cell lines
 2. **Rare cell type validation:** Orthogonal methods (FISH, flow cytometry) on putative rare populations
-3. **Foundation model generalization:** Adversarial tests on held-out species, tissues, and perturbations
+3. **Foundation model improvements:** Better pretraining objectives; reserved benchmark datasets never used for training
 4. **Optimal batch correction:** Consensus benchmarks with known ground truth cell labels across batches
 5. **Imputation validity:** Paired scRNA-seq + single-molecule FISH to validate true zeros vs. dropouts
 
@@ -606,11 +608,11 @@ Single-cell RNA-seq has become foundational for:
 **For computational biologists:**
 - "Which clustering resolution should I use in Seurat?" → No universal answer; test multiple resolutions and validate with markers (see Section 5)
 - "Should I use pseudobulk DESeq2 or Seurat's Wilcoxon test for differential expression?" → Pseudobulk if you have replicates (see Section 2)
-- "Can foundation models annotate my zebrafish cells?" → scGPT yes (trained on zebrafish); Geneformer no (human-only) (see Section 3)
+- "Can foundation models annotate my cells without fine-tuning?" → Zero-shot performance is inconsistent; often underperforms simpler methods (see Section 3)
 
 **For bioinformaticians evaluating methods:**
 - "How do I benchmark a new integration method?" → Use Luecken et al. framework (mixing metrics + biological conservation)
-- "Are foundation models better than classical annotation?" → Yes for low-data regimes (<1,000 labeled cells); comparable otherwise (see Section 3)
+- "Are foundation models better than classical annotation?" → Depends on setting; fine-tuned performance can be strong, but zero-shot performance underperforms baselines (see Section 3)
 
 ---
 
