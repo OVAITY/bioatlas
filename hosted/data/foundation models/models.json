@@ -47910,6 +47910,78 @@
     "openness_label_raw": "Closed"
   },
   {
+    "slug": "cellgemma",
+    "url": "https://huggingface.co/google/cellgemma-e4b",
+    "name": "CellGemma (google/cellgemma-e4b)",
+    "description": "Gemma 4 E4B-based perturbation-prediction model (4.5B effective / 8B total parameters) with 20K gene tokens, trained on 564M cells. Predicts transcriptional responses to drugs, CRISPR, cytokines, and clinical perturbations using residual gene changes.",
+    "categories": [
+      "Single-cell"
+    ],
+    "category_primary": "Single-cell",
+    "organizations": [
+      {
+        "name": "Google DeepMind",
+        "url": "https://bio.rodeo/organizations/google-deepmind"
+      }
+    ],
+    "authors": [
+      "Eric Wang",
+      "Shekoofeh Azizi",
+      "Daniel J. Baker"
+    ],
+    "release_date": "December 2026",
+    "openness_score": null,
+    "openness_label": "open",
+    "usability_score": null,
+    "reproducibility_score": null,
+    "citations_count": null,
+    "citations_display": null,
+    "hf_downloads": null,
+    "hf_downloads_display": null,
+    "github_stars": null,
+    "github_stars_display": null,
+    "license": "Apache-2.0",
+    "license_url": "https://ai.google.dev/gemma/apache_2",
+    "paper_url": "https://www.alphaxiv.org/abs/deepmind-media:gemma/cellgemma-report",
+    "paper_doi": null,
+    "code_url": null,
+    "weights_url": "https://huggingface.co/google/cellgemma-e4b",
+    "homepage_url": "https://deepmind.google/models/gemma/cellgemma/",
+    "documentation_url": null,
+    "dataset_url": null,
+    "external_links": [
+      {
+        "label": "HuggingFace Model Card",
+        "url": "https://huggingface.co/google/cellgemma-e4b",
+        "kind": "weights"
+      },
+      {
+        "label": "alphaXiv Preprint",
+        "url": "https://www.alphaxiv.org/abs/deepmind-media:gemma/cellgemma-report",
+        "kind": "paper"
+      },
+      {
+        "label": "Official Model Page",
+        "url": "https://deepmind.google/models/gemma/cellgemma/",
+        "kind": "other"
+      },
+      {
+        "label": "Blog Post",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+        "kind": "other"
+      }
+    ],
+    "providers": [
+      {
+        "name": "Hugging Face",
+        "url": "https://bio.rodeo/providers/hugging-face",
+        "run_url": "https://huggingface.co/google/cellgemma-e4b"
+      }
+    ],
+    "scraped_ok": true,
+    "openness_label_raw": "open"
+  },
+  {
     "slug": "cellhermes",
     "url": "https://bio.rodeo/models/cellhermes",
     "name": "CellHermes",
