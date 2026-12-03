@@ -2435,7 +2435,7 @@
       enabled: true,
       title: "CellGemma",
       subtitle: "Foundation Model for Cellular Perturbations",
-      description: "Open model from Google DeepMind predicting how human cells respond to drugs, CRISPR, cytokines, and clinical treatments. Built on Gemma 4 E4B with 20K gene tokens.",
+      description: "Predicts how human cells' gene expression responds to perturbations (small molecules, CRISPR, cytokines). Fine-tuned on data including clinical patient cohorts. Not for clinical use.",
       evidenceLabel: "alphaXiv preprint (Dec 2026)",
       heroImage: "/assets/cellgemma-hero.svg",
       heroAlt: "CellGemma: network visualization showing connected cellular nodes representing the model's perturbation prediction capabilities",
