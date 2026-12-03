@@ -1,15 +1,16 @@
 # State of the Field: Foundation Models for Biology
 
 **Field:** Artificial Intelligence / Computational Biology  
-**Review Date:** 2026-12-02  
-**Last Updated:** 2026-12-02  
+**Review Date:** 2026-12-03  
+**Last Updated:** 2026-12-03  
 **Reviewer:** BioAtlas Editorial Team
 
 ---
 
 ## Changelog
 
-- **2026-12-03:** Evidence review completed. All 17 unique DOI citations verified. No material changes to field state since last review (2026-12-02). All cited papers remain current and accurately represented. Note: scGPT parameter count in this overview is correct at context (~98B for ESM-3, described as largest; scGPT discussed in single-cell context elsewhere).
+- **2026-12-03 (second update):** Added CellGemma Spotlight section covering Google DeepMind's Dec 2026 perturbation-prediction model (564M cells, 49% biological signal recovery, GPNMB CAR T validation). Updated Major Releases table. Fixed scGPT table entry to use qualitative wording consistent with zero-shot evaluation critique.
+- **2026-12-03:** Evidence review completed. All 17 unique DOI citations verified. No material changes to field state since last review (2026-12-02). All cited papers remain current and accurately represented. scGPT parameter count in this overview correct at context (~98B for ESM-3, described as largest; scGPT discussed in single-cell context).
 - **2026-12-02:** Initial state-of-the-field overview created. Covers foundation models for proteins, genomics, and single-cell biology through late 2024/early 2025 developments. All major claims cited to peer-reviewed literature or validated preprints.
 
 ---
@@ -358,7 +359,105 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 
 ---
 
-## 4. Recent Developments (2023-2024) and Validation Status
+#### **Spotlight: CellGemma (2026)**
+
+**Architecture:** Gemma 4 E4B decoder-only transformer (4.5B effective parameters) with extended vocabulary of 20,000 human protein-coding gene tokens; two-stage system predicting residual gene changes + dataset-specific MLP decoders  
+**Developer:** Google DeepMind  
+**Reference:** Wang, Mahmoudieh, Zhu et al., "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma," alphaXiv (submitted Dec 1, 2026); Azizi & Barral, Google DeepMind Blog (Dec 1, 2026)
+
+**What It Is:**
+
+CellGemma is an open foundation model for predicting how human cells respond to perturbations: small-molecule drugs, CRISPR genetic edits, cytokines, and clinical treatments. Unlike conversational language models, CellGemma operates on **cells as sentences**—representing each cell as a ranked list of its top 1,000 expressed genes. Each gene is encoded as a single dedicated token (not split into subword pieces), preserving gene identity and enabling compact biological context.
+
+**Key Innovation:** Rather than predicting full post-perturbation expression profiles, CellGemma predicts only the **residual**—the perturbation-specific shift beyond a dataset-wide mean-shift baseline. This isolates treatment-driven changes and focuses learning on context-specific variation. The model outputs a ranked list of differentially expressed genes (`+GENE` for upregulated, `-GENE` for downregulated), which lightweight dataset-specific decoders convert into continuous expression and log-fold change values.
+
+![CellGemma architecture diagram: cells as sentences flow through Gemma 4 E4B to predict residual gene changes](/assets/cellgemma-diagram.svg)
+
+*Figure: CellGemma's two-stage pipeline. Stage 1 predicts ranked residual gene tokens; Stage 2 dataset-specific decoders reconstruct continuous expression. Original diagram created for BioAtlas.*
+
+**Training Data:**
+- **Pretraining:** 564 million single-cell profiles (500 billion tokens) from scBaseCount, Human Cell Atlas (HCA), and CELLxGENE on non-perturbation tasks (cell-type annotation)
+- **Fine-tuning:** 10 perturbation datasets spanning 15,905 perturbations across 235 cell lines and 20 tissue lineages:
+  - Small molecules: Tahoe, L1000, EmeraldBay, SciPlex
+  - CRISPR: Nadig/Replogle (HepG2, Jurkat, K562, RPE1), VCC, Norman (combinatorial perturbations)
+  - Cytokines & clinical: Parse, Dong, TISCH (patient tumor datasets)
+
+**Benchmark Performance:**
+
+CellGemma was evaluated on 32 held-out generalization splits (unseen perturbations, unseen drug mechanisms, unseen donors, unseen cell lines, unseen gene combinations). Metric: Pearson Δ (differential expression correlation).
+
+**Key result:** CellGemma recovers **49% of achievable biological signal**, compared with 33% for a population-mean baseline and 31% for the best broad-coverage published model. It is the only model in the study to surpass the population-mean baseline across all 32 benchmark evaluations.
+
+Selected benchmark results (Pearson Δ ± std):
+- **Tahoe** (small molecules, unseen perturbation): 0.56 ± 0.02 (baseline: 0.26 ± 0.02)
+- **EmeraldBay** (unseen mechanism): 0.34 ± 0.02 (baseline: 0.08 ± 0.01)
+- **Norman** (combinatorial CRISPR, both genes seen): 0.74 ± 0.02 (baseline: 0.53 ± 0.05)
+- **TISCH** (patient tumors, cross-study): 0.28 ± 0.02 (baseline: 0.05 ± 0.01)
+
+**Experimental Validation:**
+
+**GPNMB CAR T cell sensitization (thyroid carcinoma):**  
+CellGemma was used to perform genome-wide CRISPR screens (~20,000 genes) and chemical screens (15,000 compounds) to identify modulators of GPNMB, a tumor-associated antigen targeted by CAR T cells. Thyroid carcinoma cell lines with low/undetectable GPNMB were tested.
+
+- **Virtual screening:** CellGemma prioritized candidate drugs predicted to increase GPNMB expression
+- **Wet-lab validation:** Several prioritized drugs (not in training/evaluation data) successfully increased GPNMB surface protein expression on tumor cells
+- **Functional assay:** Pretreating tumor cells with these drugs before co-culturing with human GPNMB CAR T cells eliminated the tumor cells; CAR T cells alone could not kill the untreated cells
+
+**Evidence label:** Proof-of-concept experimental validation in human thyroid cancer cell lines (not patient-derived; cell-line specific effects observed). No independent replication yet.
+
+**Open Weights & License:**
+
+- **Availability:** Open weights on Hugging Face (`google/cellgemma-e4b`) and Kaggle Models
+- **License:** Gemma Terms of Use (permits research and commercial use with attribution)
+- **Hardware:** Runs on a single modern workstation GPU (8-16 GB VRAM); optimized for accessibility
+
+**Use Cases:**
+- Virtual drug screening and target prioritization before physical lab experiments
+- Predicting cell responses to combinatorial perturbations (e.g., drug + genetic knockout)
+- Modeling patient tumor responses to candidate treatments using baseline expression profiles
+- Identifying backup survival pathways and resistance mechanisms
+
+**Strengths:**
+- **First broad-coverage model to beat mean-shift baseline** across diverse perturbation types (small molecules, CRISPR, cytokines, clinical)
+- **Gene-native tokenization:** Each gene is a single token, preserving biological identity
+- **Residual prediction:** Focuses on perturbation-specific changes, not shared background responses
+- **Lightweight & accessible:** 4.5B effective parameters; runs on single GPU
+- **Experimental validation:** GPNMB CAR T sensitization proof-of-concept
+
+**Limitations:**
+- **Dataset-specific decoders required:** Continuous expression reconstruction depends on dataset-matched decoders; applying to new assays with different normalization requires retraining the decoder
+- **Human-only:** Pretrained on human single-cell data; transfer to model organisms not demonstrated
+- **Not for clinical use:** Intended strictly for research; predictions reflect statistical patterns, not mechanistic understanding
+- **Validation scope:** Experimental validation limited to one cancer biology use case (GPNMB/CAR T); broader validation campaigns needed
+
+**Evidence:**
+- **Benchmarking:** Wang et al. (alphaXiv 2026) reports 32 held-out evaluations across 10 datasets; CellGemma outperforms eight competing methods
+- **Wet-lab validation:** GPNMB expression increases and CAR T killing enhancement confirmed in thyroid carcinoma cell lines (reported in Wang et al. and DeepMind blog)
+- **Independent replication:** None yet (model released Dec 1, 2026)
+
+**Comparison to scGPT and Geneformer:**
+
+| Model | Release | Training Cells | Task Focus | Key Strength | Key Limitation |
+|-------|---------|---------------|------------|-------------|---------------|
+| **Geneformer** | May 2023 | 29.9M (human) | Cell-type annotation, gene networks, perturbation prediction | Interpretable attention; experimental cardiomyopathy validation | Rank encoding lossy; human-only |
+| **scGPT** | Feb 2024 | 33M (human) | Cell-type annotation, batch integration, multi-omic | Multi-omic (RNA+ATAC); openly available | Zero-shot underperforms baselines; binning loses resolution |
+| **CellGemma** | Dec 2026 | 564M (human) | Perturbation response prediction | Only model to beat mean baseline on all benchmarks; lightweight GPU | Requires dataset-specific decoders; no cross-species |
+
+**Where comparisons are unreliable:**
+- **Task mismatch:** scGPT and Geneformer focused on cell-type annotation; CellGemma optimized for perturbation prediction. Direct performance comparisons only valid on shared perturbation benchmarks (Norman combinatorial CRISPR, clinical datasets)
+- **Pretraining scale:** CellGemma trained on 19× more cells than scGPT; unclear how much performance gain is from scale vs. architecture vs. residual prediction strategy
+- **Evaluation recency:** CellGemma benchmarks use 2026 datasets; some were unavailable when scGPT/Geneformer published (2023-2024)
+
+**What still needs validation:**
+- Independent replication of benchmark results and GPNMB experimental findings
+- Performance on cross-species perturbations (mouse, non-human primates)
+- Generalization to rare perturbation types (e.g., epigenetic modifiers, viral infection, hypoxia)
+- Mechanistic interpretability: does the model learn biological pathways, or statistical correlations?
+- Failure modes and hallucination rates (when does the model predict non-biological responses?)
+
+---
+
+## 4. Recent Developments (2023-2026) and Validation Status
 
 ### Major Releases
 
@@ -368,6 +467,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 | **ESM-3** | 2024 (preprint), 2025 (Science) | Peer-reviewed (Science 2025) | 98B-parameter multimodal model; generated novel fluorescent protein (experimental validation) |
 | **Evo** | Nov 2024 | Peer-reviewed (Science 2024) | 7B-parameter genomic model; 131k context; generated functional CRISPR systems (experimental validation) |
 | **RoseTTAFold All-Atom** | Mar 2024 | Peer-reviewed (Science 2024) | Unified biomolecular prediction; designed functional heme binder (crystal structure validated) |
+| **CellGemma** | Dec 2026 | alphaXiv preprint (Dec 2026) | 564M-cell perturbation model; only broad-coverage model to beat mean baseline (49% signal vs 33%); GPNMB CAR T validation |
 | **scGPT** | Feb 2024 | Peer-reviewed (Nature Methods 2024) | 33M-cell single-cell foundation model; strong fine-tuned performance; zero-shot often below baselines (Kedzierska 2025) |
 | **Geneformer** | May 2023 | Peer-reviewed (Nature 2023) | 30M-cell model; interpretable attention; cardiomyopathy target validation |
 | **Nucleotide Transformer** | Nov 2024 | Journal (Nature Methods 2024) | 2.5B-parameter DNA model; transfer learning for variant prioritization |
