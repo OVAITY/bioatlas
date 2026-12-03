@@ -353480,6 +353480,104 @@
     "openness_label_raw": "Fully open"
   },
   {
+    "slug": "virtues-m2",
+    "url": "https://huggingface.co/bunnelab/virtues-m2",
+    "name": "VirTues-M2 (bunnelab/virtues-m2)",
+    "description": "Early-fusion vision transformer (ViT-L) that jointly learns from H&E histopathology and multiplex spatial proteomics (PhenoCycler/CODEX, Orion, IMC, and MIBI). Pretrained on 5,849 patients across 37 studies, with 17,275 multiplex and 2,948 paired H&E tissue samples and 314 protein markers, using marker-identity embeddings so panels can vary and modalities can be missing or imperfectly registered. Fine-tuned heads are released for panoptic cell segmentation and virtual staining (virtues-m2-sp37, Hugging Face v2 branch). In a 1,053-patient treatment-naive NSCLC cohort with paired modalities, the authors report spatial signatures that stratify overall survival in a discovery set and an independent validation cohort (preprint, not yet independently replicated).",
+    "categories": [
+      "Spatial omics"
+    ],
+    "category_primary": "Spatial omics",
+    "organizations": [
+      {
+        "name": "EPFL",
+        "url": "https://bio.rodeo/organizations/epfl"
+      },
+      {
+        "name": "University Hospital Zurich",
+        "url": "https://bio.rodeo/organizations/university-hospital-zurich"
+      },
+      {
+        "name": "University of Zurich",
+        "url": "https://bio.rodeo/organizations/university-of-zurich"
+      },
+      {
+        "name": "University of Bern",
+        "url": "https://bio.rodeo/organizations/university-of-bern"
+      },
+      {
+        "name": "Geneva University Hospitals",
+        "url": null
+      }
+    ],
+    "authors": [
+      "Benedikt von Querfurth",
+      "Lukas Klein",
+      "Cédric Vincent-Cuaz",
+      "Eeshaan Jain",
+      "Yexiang Cheng",
+      "Johann Wenckstern",
+      "Phil F. Cheng",
+      "Petros Liakopoulos",
+      "Olivier Michielin",
+      "Martina Haberecker",
+      "Andreas Wicki",
+      "Pascal Frossard",
+      "Charlotte Bunne"
+    ],
+    "release_date": "November 2026",
+    "openness_score": null,
+    "openness_label": null,
+    "usability_score": null,
+    "reproducibility_score": null,
+    "citations_count": null,
+    "citations_display": null,
+    "hf_downloads": null,
+    "hf_downloads_display": null,
+    "github_stars": null,
+    "github_stars_display": null,
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "paper_url": "https://arxiv.org/abs/2611.31451",
+    "paper_doi": "https://doi.org/10.48550/arXiv.2611.31451",
+    "code_url": "https://github.com/bunnelab/virtues-m2",
+    "weights_url": "https://huggingface.co/bunnelab/virtues-m2",
+    "homepage_url": null,
+    "documentation_url": null,
+    "dataset_url": "https://spora.epfl.ch/docs/",
+    "external_links": [
+      {
+        "label": "HuggingFace Model Card",
+        "url": "https://huggingface.co/bunnelab/virtues-m2",
+        "kind": "weights"
+      },
+      {
+        "label": "arXiv Preprint",
+        "url": "https://arxiv.org/abs/2611.31451",
+        "kind": "paper"
+      },
+      {
+        "label": "GitHub Repository (code, MIT)",
+        "url": "https://github.com/bunnelab/virtues-m2",
+        "kind": "code"
+      },
+      {
+        "label": "Pretraining Data (spora)",
+        "url": "https://spora.epfl.ch/docs/",
+        "kind": "dataset"
+      }
+    ],
+    "providers": [
+      {
+        "name": "Hugging Face",
+        "url": "https://bio.rodeo/providers/hugging-face",
+        "run_url": "https://huggingface.co/bunnelab/virtues-m2"
+      }
+    ],
+    "scraped_ok": true,
+    "openness_label_raw": null
+  },
+  {
     "slug": "visionecg",
     "url": "https://bio.rodeo/models/visionecg",
     "name": "visionECG",

@@ -396,6 +396,19 @@ test("includes CellGemma model node", async () => {
   assert.ok(providers.some((p) => p.name === "Hugging Face"), "Should link to Hugging Face provider");
 });
 
+test("includes VirTues-M2 model node", async () => {
+  const modelsJson = await readFile(new URL("../data/foundation models/models.json", import.meta.url), "utf8");
+  const models = JSON.parse(modelsJson);
+  
+  const virtuesM2 = models.find((m) => m.slug === "virtues-m2");
+  assert.ok(virtuesM2, "VirTues-M2 model node should exist");
+  assert.equal(virtuesM2.license, "CC-BY-NC-4.0", "License should be CC-BY-NC-4.0 (weights are non-commercial)");
+  assert.equal(virtuesM2.paper_url, "https://arxiv.org/abs/2611.31451", "Should link to arXiv preprint");
+  
+  const virtues = models.find((m) => m.slug === "virtues");
+  assert.ok(virtues, "Original VirTues model should still be present");
+});
+
 test("renders editorial markdown with h4-h6 headings and anchor IDs", async () => {
   const foundationModelsPage = await readFile(new URL("../app/models/foundation-models-overview/page.tsx", import.meta.url), "utf8");
   const foundationModelsMd = await readFile(new URL("../../editorial/foundation-models-biology-state-of-field-2026-12-02.md", import.meta.url), "utf8");
