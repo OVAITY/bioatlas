@@ -7406,9 +7406,9 @@ window.DATA = {
 },
 {
 "Name": "UniProt",
-"Summary": "Comprehensive protein sequence and functional annotation database with >250 million sequences.",
+"Summary": "Comprehensive protein sequence and functional annotation database with ~246 million sequences as of release 2024_04 (July 2024).",
 "Access URL": "https://www.uniprot.org/",
-"Version": null,
+"Version": "2024_04",
 "License": "CC BY 4.0",
 "Domain": "Proteins & Proteomics"
 },
@@ -7422,9 +7422,9 @@ window.DATA = {
 },
 {
 "Name": "CELLxGENE",
-"Summary": "Single-cell data portal with >50 million annotated cells from human and model organisms.",
+"Summary": "Single-cell data portal with 93.6 million unique cells as of October 1, 2024 (Rood et al., Nucleic Acids Res 2025).",
 "Access URL": "https://cellxgene.cziscience.com/",
-"Version": null,
+"Version": "2024-10-01",
 "License": "CC BY 4.0",
 "Domain": "Omics"
 },
@@ -7512,7 +7512,7 @@ window.DATA = {
 "DOI": "10.1002/prot.26617",
 "PMID": "38131622",
 "Type": "journal",
-"Summary": "CASP15 assessment: AlphaFold 2–based methods achieved <3 Å Cα RMSD for >90% of single-protein targets.",
+"Summary": "CASP15 independent blind assessment of protein structure prediction methods; AlphaFold-based methods dominated single-protein prediction.",
 "Domain": "AI & Computational Research"
 },
 {
