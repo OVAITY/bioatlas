@@ -128,13 +128,14 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 #### **Single-Cell Analysis**
 
 **What works:**
-- **Cell-type annotation:** scGPT achieves a median of 93% accuracy across 10 cell-type annotation benchmark datasets when fine-tuned on 100-1,000 labeled cells per dataset; Geneformer achieves similarly high accuracy in the low-data regime [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0; Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9].
-- **Batch integration:** Foundation models learn cell embeddings that generalize across batches, donors, and technologies (10x, Smart-seq2)
-- **Perturbation prediction:** Geneformer fine-tuned on small-molecule or genetic perturbation datasets predicts gene-expression changes (Pearson correlation ~0.6-0.8 for in-distribution perturbations) [Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9]
+- **Cell-type annotation after fine-tuning:** scGPT and Geneformer show strong performance on cell-type annotation after fine-tuning on dataset-specific labels; however, independent zero-shot evaluation shows both models underperform simpler baselines (HVG, Harmony, scVI) [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0; Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9; Kedzierska et al., Genome Biol 2025, DOI: 10.1186/s13059-025-03574-x].
+- **Batch integration:** Foundation models learn cell embeddings that can integrate across batches, donors, and technologies after fine-tuning
+- **Perturbation prediction:** Geneformer fine-tuned on small-molecule or genetic perturbation datasets shows correlation with observed gene-expression changes [Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9]
 
 **Evidence:**
-- scGPT pretrained on 33 million human cells achieves 93% median accuracy across 10 cell-type annotation benchmark datasets when fine-tuned with 100-1,000 labeled cells per dataset [Cui et al., Nature Methods 2024, DOI: 10.1038/s41592-024-02201-0]
-- Geneformer attention weights encode gene-network hierarchy without supervision; validated against ChIP-seq and perturbation data [Theodoris et al., Nature 2023, DOI: 10.1038/s41586-023-06139-9]
+- scGPT fine-tuned performance: Cui et al. 2024 reports high performance on multiple scRNA-seq datasets after task-specific fine-tuning
+- Geneformer attention weights correlate with known transcription factor–target relationships from ChIP-seq [Theodoris et al., Nature 2023]
+- **Critical evaluation:** Kedzierska et al. 2025 zero-shot evaluation shows both models underperform HVG, Harmony, and scVI baselines across multiple datasets
 
 **Limitations:**
 - **Rare cell types** are underrepresented in pretraining data; accuracy drops for cell types <0.1% of training corpus
@@ -342,17 +343,18 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 **Strengths:**
 - **Largest single-cell pretraining corpus at time of publication:** 33 million human cells from 51 tissues, 441 studies (CELLxGENE, May 2023 release)
 - **Multi-omic:** Handles scRNA-seq and scATAC-seq jointly
-- **High annotation accuracy:** 93% median accuracy on 10 cell-type benchmarks after fine-tuning [Cui et al., Nature Methods 2024]
+- **Fine-tuned performance:** Strong performance on cell-type annotation after fine-tuning on dataset-specific labels [Cui et al., Nature Methods 2024]
 - **Openly available:** Code and weights on GitHub (bowang-lab/scGPT) under MIT License
 
 **Limitations:**
-- **Rare cell types underrepresented:** Accuracy drops for cell types <0.1% of training data
+- **Zero-shot performance:** Underperforms simpler baselines (HVG, Harmony, scVI) in zero-shot evaluation [Kedzierska et al., Genome Biol 2025]
 - **Species-specific:** Pretrained on human cells; mouse or other species require separate pretraining or domain adaptation
 - **Expression-binning discretization:** Binning expression into categorical tokens loses continuous resolution
 
 **Evidence:**
-- Benchmarked on 10 cell-type annotation datasets: scGPT fine-tuned with 100-1,000 labeled cells per dataset achieved 90-95% accuracy [Cui et al., Nature Methods 2024]
+- Fine-tuned performance: Cui et al. 2024 reports high accuracy, precision, and F1 scores on multiple scRNA-seq datasets after task-specific fine-tuning
 - Multi-omic integration: scGPT jointly embeds RNA and ATAC modalities; validated on SNARE-seq (joint RNA/ATAC) datasets [Cui et al., Nature Methods 2024]
+- Zero-shot evaluation: Kedzierska et al. 2025 shows scGPT underperforms baselines on most datasets
 
 ---
 

@@ -94,7 +94,7 @@
 
 **Evidence Labels:**
 - All 9 publications are **peer-reviewed** journal articles (Nature, Science, Nature Methods, Proteins, Briefings in Bioinformatics)
-- AlphaFold 3: Independently validated by CAMEO blind ligand-docking assessment
+- AlphaFold 3: Peer-reviewed; independent benchmarks (e.g., PoseBusters-style ligand evaluations) are emerging; not yet assessed in a CASP round at publication
 - Evo, scGPT, Geneformer, RoseTTAFold All-Atom: Peer-reviewed; independent evaluations ongoing or mixed
 - CASP15 assessment (2022): **Independent benchmark** for structure prediction; predates AlphaFold 3 (2024) and RoseTTAFold All-Atom (2024)
 - Survey (Li et al.): **Review article** synthesizing existing evidence
@@ -119,7 +119,7 @@
 2. **What researchers can reliably do today**
    - High-throughput profiling (10x: 1,000-5,000 genes/cell, 10,000-80,000 cells/run)
    - Full-length sequencing (Smart-seq3: 5,000-10,000 genes/cell, 96-384 cells)
-   - Cell-type annotation (SingleR, CellTypist, foundation models: 90-95% accuracy)
+   - Cell-type annotation (SingleR, CellTypist for major types; foundation models after fine-tuning, though zero-shot performance underperforms baselines)
    - Batch correction (Harmony, scVI, Seurat integration)
    - Differential expression (pseudobulk DESeq2/edgeR recommended over single-cell tests)
 3. **Leading approaches: platforms, computational methods, strengths, limitations**
@@ -129,8 +129,8 @@
    - Seurat (R, 15,000+ citations, comprehensive ecosystem)
    - Scanpy (Python, scalable to millions of cells)
    - CellTypist (automated annotation, >90% accuracy for major types)
-   - Geneformer (10M params, human-only, rank-based encoding)
-   - scGPT (400M params, multispecies, 93% median accuracy)
+   - Geneformer (~10M params V1, human-only, rank-based encoding)
+   - scGPT (~51M params, multispecies; fine-tuned performance strong, zero-shot underperforms baselines)
 4. **Recent developments (2023-2024) and validation status**
    - Foundation models (Geneformer, scGPT) peer-reviewed and independently replicated
    - Long-read scRNA-seq (MAS-ISO-seq) for isoform analysis

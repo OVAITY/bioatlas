@@ -94,7 +94,7 @@ Single-cell RNA-seq has become foundational for:
 #### **Cell-Type Annotation**
 
 **What works:**
-- **Reference-based annotation:** Tools like SingleR, Azimuth, and CellTypist assign cell types by comparing cells to reference atlases (Human Cell Atlas, Mouse Cell Atlas) with 85-95% accuracy for major cell types [Aran et al., Nat Immunol 2019, DOI: 10.1038/s41590-018-0276-y].
+- **Reference-based annotation:** Tools like SingleR, Azimuth, and CellTypist assign cell types by comparing cells to reference atlases (Human Cell Atlas, Mouse Cell Atlas) [Aran et al., Nat Immunol 2019, DOI: 10.1038/s41590-018-0276-y].
 - **Marker-based annotation:** Canonical markers (e.g., CD3E for T cells, MS4A1 for B cells) identify major types; expert curation resolves subtypes
 - **Foundation models:** scGPT and Geneformer can improve cell-type annotation after fine-tuning, though zero-shot performance is inconsistent and often underperforms simpler methods like Harmony and scVI [Cui et al., Nat Methods 2024, DOI: 10.1038/s41592-024-02201-0; Kedzierska et al., Genome Biol 2025, DOI: 10.1186/s13059-025-03574-x]
 
@@ -357,7 +357,7 @@ Single-cell RNA-seq has become foundational for:
 
 **Strengths:**
 - **Multispecies:** Trained on human, mouse, and zebrafish data
-- **Fine-tuned performance:** F1 scores ~0.9 on integrated training datasets [Cui et al., Nat Methods 2024]
+- **Fine-tuned performance:** Strong performance on cell-type annotation after fine-tuning on dataset-specific labels [Cui et al., Nat Methods 2024]
 - **Generative capabilities:** Can impute missing genes and denoise expression values
 - **Multi-task pretraining:** Jointly trained on multiple objectives
 
@@ -367,7 +367,7 @@ Single-cell RNA-seq has become foundational for:
 - **Dataset contamination:** Some evaluation datasets included in pretraining; models do not consistently outperform baselines even on datasets seen during pretraining
 
 **Evidence:**
-- Fine-tuned F1 scores ~0.9 for high- and low-hierarchy classification [Cui et al., Nat Methods 2024]
+- Fine-tuned performance: Cui et al. 2024 reports high accuracy, precision, and F1 scores on multiple scRNA-seq datasets (MS, pancreas, myeloid) after task-specific fine-tuning
 - Zero-shot evaluation: scGPT worse than scVI and Harmony on AvgBio score for most datasets; better on PBMC 12k but worse on Pancreas, Immune, and Tabula Sapiens [Kedzierska et al., Genome Biol 2025]
 - Gene expression reconstruction: scGPT without embeddings underperforms naive baseline of predicting the mean [Kedzierska et al., Genome Biol 2025]
 
