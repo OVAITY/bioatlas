@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" style="stop-color:#1a2332;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0e14;stop-opacity:1" />
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1600" height="900" fill="url(#bgGradient)"/>
+  
+  <!-- Cell network nodes and connections -->
+  <!-- Center cluster -->
+  <g opacity="0.4" filter="url(#softGlow)">
+    <!-- Connections (edges) -->
+    <line x1="800" y1="450" x2="680" y2="380" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="800" y1="450" x2="920" y2="380" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="800" y1="450" x2="680" y2="520" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="800" y1="450" x2="920" y2="520" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="680" y1="380" x2="560" y2="310" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    <line x1="920" y1="380" x2="1040" y2="310" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    <line x1="680" y1="520" x2="560" y2="590" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    <line x1="920" y1="520" x2="1040" y2="590" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    
+    <!-- Outer ring connections -->
+    <line x1="560" y1="310" x2="440" y2="240" stroke="#06b6d4" stroke-width="0.8" opacity="0.3"/>
+    <line x1="1040" y1="310" x2="1160" y2="240" stroke="#06b6d4" stroke-width="0.8" opacity="0.3"/>
+    <line x1="560" y1="590" x2="440" y2="660" stroke="#06b6d4" stroke-width="0.8" opacity="0.3"/>
+    <line x1="1040" y1="590" x2="1160" y2="660" stroke="#06b6d4" stroke-width="0.8" opacity="0.3"/>
+    <line x1="680" y1="380" x2="720" y2="280" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    <line x1="920" y1="380" x2="880" y2="280" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    <line x1="680" y1="520" x2="720" y2="620" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+    <line x1="920" y1="520" x2="880" y2="620" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+  </g>
+  
+  <!-- Hexagonal cell outlines -->
+  <g opacity="0.25" stroke="#3b82f6" stroke-width="1.5" fill="none">
+    <!-- Center hexagons -->
+    <polygon points="800,420 830,435 830,465 800,480 770,465 770,435" opacity="0.8"/>
+    <polygon points="680,350 710,365 710,395 680,410 650,395 650,365" opacity="0.7"/>
+    <polygon points="920,350 950,365 950,395 920,410 890,395 890,365" opacity="0.7"/>
+    <polygon points="680,490 710,505 710,535 680,550 650,535 650,505" opacity="0.7"/>
+    <polygon points="920,490 950,505 950,535 920,550 890,535 890,505" opacity="0.7"/>
+    
+    <!-- Outer hexagons -->
+    <polygon points="560,280 590,295 590,325 560,340 530,325 530,295" opacity="0.5"/>
+    <polygon points="1040,280 1070,295 1070,325 1040,340 1010,325 1010,295" opacity="0.5"/>
+    <polygon points="560,560 590,575 590,605 560,620 530,605 530,575" opacity="0.5"/>
+    <polygon points="1040,560 1070,575 1070,605 1040,620 1010,605 1010,575" opacity="0.5"/>
+    <polygon points="440,210 470,225 470,255 440,270 410,255 410,225" opacity="0.4"/>
+    <polygon points="1160,210 1190,225 1190,255 1160,270 1130,255 1130,225" opacity="0.4"/>
+    <polygon points="440,630 470,645 470,675 440,690 410,675 410,645" opacity="0.4"/>
+    <polygon points="1160,630 1190,645 1190,675 1160,690 1130,675 1130,645" opacity="0.4"/>
+    
+    <!-- Additional scattered hexagons for depth -->
+    <polygon points="320,350 350,365 350,395 320,410 290,395 290,365" opacity="0.3"/>
+    <polygon points="1280,350 1310,365 1310,395 1280,410 1250,395 1250,365" opacity="0.3"/>
+    <polygon points="800,180 830,195 830,225 800,240 770,225 770,195" opacity="0.4"/>
+    <polygon points="800,660 830,675 830,705 800,720 770,705 770,675" opacity="0.4"/>
+  </g>
+  
+  <!-- Nodes (circles) with glow -->
+  <g filter="url(#glow)">
+    <!-- Center node -->
+    <circle cx="800" cy="450" r="8" fill="#60a5fa" opacity="0.9"/>
+    
+    <!-- Inner ring -->
+    <circle cx="680" cy="380" r="6" fill="#3b82f6" opacity="0.8"/>
+    <circle cx="920" cy="380" r="6" fill="#3b82f6" opacity="0.8"/>
+    <circle cx="680" cy="520" r="6" fill="#3b82f6" opacity="0.8"/>
+    <circle cx="920" cy="520" r="6" fill="#3b82f6" opacity="0.8"/>
+    <circle cx="720" cy="280" r="5" fill="#3b82f6" opacity="0.7"/>
+    <circle cx="880" cy="280" r="5" fill="#3b82f6" opacity="0.7"/>
+    <circle cx="720" cy="620" r="5" fill="#3b82f6" opacity="0.7"/>
+    <circle cx="880" cy="620" r="5" fill="#3b82f6" opacity="0.7"/>
+    
+    <!-- Outer ring -->
+    <circle cx="560" cy="310" r="5" fill="#06b6d4" opacity="0.7"/>
+    <circle cx="1040" cy="310" r="5" fill="#06b6d4" opacity="0.7"/>
+    <circle cx="560" cy="590" r="5" fill="#06b6d4" opacity="0.7"/>
+    <circle cx="1040" cy="590" r="5" fill="#06b6d4" opacity="0.7"/>
+    <circle cx="440" cy="240" r="4" fill="#06b6d4" opacity="0.6"/>
+    <circle cx="1160" cy="240" r="4" fill="#06b6d4" opacity="0.6"/>
+    <circle cx="440" cy="660" r="4" fill="#06b6d4" opacity="0.6"/>
+    <circle cx="1160" cy="660" r="4" fill="#06b6d4" opacity="0.6"/>
+    <circle cx="320" cy="350" r="3" fill="#0891b2" opacity="0.5"/>
+    <circle cx="1280" cy="350" r="3" fill="#0891b2" opacity="0.5"/>
+  </g>
+  
+  <!-- Title -->
+  <g filter="url(#glow)">
+    <text x="800" y="480" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.02em">CellGemma</text>
+    <text x="800" y="535" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="400" fill="#93c5fd" text-anchor="middle" opacity="0.9">Foundation Model for Cellular Perturbations</text>
+  </g>
+</svg>

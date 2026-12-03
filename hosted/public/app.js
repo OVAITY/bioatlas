@@ -2430,11 +2430,53 @@
     const providerNames = uniqueSorted(models.flatMap((model) => neighborNames(model, (neighbor) => neighbor.entityType === "tool" || neighbor.relationType === "available_on")));
     const orgNames = uniqueSorted(models.flatMap((model) => neighborNames(model, (neighbor) => neighbor.entityType === "organization")));
 
+    // Spotlight configuration (data-driven for easy updates)
+    const spotlight = {
+      enabled: true,
+      title: "CellGemma",
+      subtitle: "Foundation Model for Cellular Perturbations",
+      description: "Open model from Google DeepMind predicting how human cells respond to drugs, CRISPR, cytokines, and clinical treatments. Built on Gemma 4 E4B with 20K gene tokens.",
+      evidenceLabel: "alphaXiv preprint (Dec 2026)",
+      heroImage: "/assets/cellgemma-hero.svg",
+      heroAlt: "CellGemma: network visualization showing connected cellular nodes representing the model's perturbation prediction capabilities",
+      diagramImage: "/assets/cellgemma-diagram.svg",
+      diagramAlt: "CellGemma architecture: cells as sentences flow through Gemma 4 E4B to predict residual gene changes",
+      links: [
+        { label: "Model details", url: "/models/cellgemma", internal: true },
+        { label: "Technical spotlight", url: "/models/foundation-models-overview#cellgemma-spotlight", internal: true },
+        { label: "Hugging Face", url: "https://huggingface.co/google/cellgemma-e4b", internal: false },
+      ],
+    };
+
     app.innerHTML = `
       <div class="view">
         <div class="eyebrow">AI &amp; Foundation Model Atlas</div>
         <h2 class="page-title">Models that shape modern life science</h2>
         <p class="page-lede">A structured catalogue of protein, genomic and biomedical models. Each model is a graph node, not a blog post: it links to organizations, papers, datasets, domains and use cases.</p>
+        ${spotlight.enabled ? `
+        <aside class="model-spotlight">
+          <div class="spotlight-hero">
+            <img src="${escapeHtml(spotlight.heroImage)}" alt="${escapeHtml(spotlight.heroAlt)}" loading="lazy" />
+          </div>
+          <div class="spotlight-content">
+            <div class="spotlight-header">
+              <h3 class="spotlight-title">${escapeHtml(spotlight.title)}</h3>
+              <span class="spotlight-badge">${escapeHtml(spotlight.evidenceLabel)}</span>
+            </div>
+            <p class="spotlight-description">${escapeHtml(spotlight.description)}</p>
+            <div class="spotlight-diagram">
+              <img src="${escapeHtml(spotlight.diagramImage)}" alt="${escapeHtml(spotlight.diagramAlt)}" loading="lazy" />
+            </div>
+            <div class="spotlight-links">
+              ${spotlight.links.map((link) => `
+                <a href="${escapeHtml(link.url)}" class="spotlight-link" ${link.internal ? '' : 'target="_blank" rel="noopener noreferrer"'}>
+                  ${escapeHtml(link.label)}${link.internal ? '' : ' <span aria-hidden="true">↗</span>'}
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </aside>
+        ` : ''}
         <aside class="source-banner">
           <div>
             <div class="atlas-kicker">Catalogue from ${escapeHtml(source.name)}</div>

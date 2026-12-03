@@ -359,7 +359,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 
 ---
 
-#### **Spotlight: CellGemma (2026)**
+#### **Spotlight: CellGemma (2026)** {#cellgemma-spotlight}
 
 **Architecture:** Gemma 4 E4B decoder-only transformer (4.5B effective parameters) with extended vocabulary of 20,000 human protein-coding gene tokens; two-stage system predicting residual gene changes + dataset-specific MLP decoders  
 **Developer:** Google DeepMind  
