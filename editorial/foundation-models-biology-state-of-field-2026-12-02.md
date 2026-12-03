@@ -368,7 +368,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 | **ESM-3** | 2024 (preprint), 2025 (Science) | Peer-reviewed (Science 2025) | 98B-parameter multimodal model; generated novel fluorescent protein (experimental validation) |
 | **Evo** | Nov 2024 | Peer-reviewed (Science 2024) | 7B-parameter genomic model; 131k context; generated functional CRISPR systems (experimental validation) |
 | **RoseTTAFold All-Atom** | Mar 2024 | Peer-reviewed (Science 2024) | Unified biomolecular prediction; designed functional heme binder (crystal structure validated) |
-| **scGPT** | Feb 2024 | Peer-reviewed (Nature Methods 2024) | 33M-cell single-cell foundation model; 93% cell-type annotation accuracy |
+| **scGPT** | Feb 2024 | Peer-reviewed (Nature Methods 2024) | 33M-cell single-cell foundation model; strong fine-tuned performance; zero-shot often below baselines (Kedzierska 2025) |
 | **Geneformer** | May 2023 | Peer-reviewed (Nature 2023) | 30M-cell model; interpretable attention; cardiomyopathy target validation |
 | **Nucleotide Transformer** | Nov 2024 | Journal (Nature Methods 2024) | 2.5B-parameter DNA model; transfer learning for variant prioritization |
 
