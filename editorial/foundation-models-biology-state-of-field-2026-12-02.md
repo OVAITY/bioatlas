@@ -9,6 +9,7 @@
 
 ## Changelog
 
+- **2026-12-03:** Evidence review completed. All 17 unique DOI citations verified. No material changes to field state since last review (2026-12-02). All cited papers remain current and accurately represented.
 - **2026-12-02:** Initial state-of-the-field overview created. Covers foundation models for proteins, genomics, and single-cell biology through late 2024/early 2025 developments. All major claims cited to peer-reviewed literature or validated preprints.
 
 ---
