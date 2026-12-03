@@ -408,8 +408,8 @@ CellGemma was used to perform genome-wide CRISPR screens (~20,000 genes) and che
 **Open Weights & License:**
 
 - **Availability:** Open weights on Hugging Face (`google/cellgemma-e4b`) and Kaggle Models
-- **License:** Gemma Terms of Use (permits research and commercial use with attribution)
-- **Hardware:** Runs on a single modern workstation GPU (8-16 GB VRAM); optimized for accessibility
+- **License:** Apache 2.0
+- **Hardware:** Runs on a single modern workstation GPU; optimized for accessibility
 
 **Use Cases:**
 - Virtual drug screening and target prioritization before physical lab experiments
@@ -427,7 +427,7 @@ CellGemma was used to perform genome-wide CRISPR screens (~20,000 genes) and che
 **Limitations:**
 - **Dataset-specific decoders required:** Continuous expression reconstruction depends on dataset-matched decoders; applying to new assays with different normalization requires retraining the decoder
 - **Human-only:** Pretrained on human single-cell data; transfer to model organisms not demonstrated
-- **Not for clinical use:** Intended strictly for research; predictions reflect statistical patterns, not mechanistic understanding
+- **Not for clinical use:** CellGemma is intended strictly for research purposes and must not be used for clinical diagnosis, patient care, or medical decision-making
 - **Validation scope:** Experimental validation limited to one cancer biology use case (GPNMB/CAR T); broader validation campaigns needed
 
 **Evidence:**
