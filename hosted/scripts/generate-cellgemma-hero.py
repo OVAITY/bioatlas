@@ -1,212 +1,91 @@
 #!/usr/bin/env python3
+"""Deterministic generator for hosted/public/assets/cellgemma-hero.svg.
+Original artwork for BioAtlas (no third-party imagery). Run: python3 generate-cellgemma-hero.py > cellgemma-hero.svg
 """
-Generate CellGemma hero image: a rich glowing cellular mesh on dark background.
-Creates an SVG with 400-500 nodes forming a Voronoi-like network.
-"""
+import math, random
 
-import random
-import math
+W, H = 1600, 900
+CX, CY = W / 2, H / 2
+rng = random.Random(20261203)
+COLORS = ["#22d3ee", "#3b82f6", "#60a5fa", "#38bdf8"]
 
-# Seed for reproducibility
-random.seed(42)
+def density(x, y):
+    # empty dark centre, densest in a ring, gently fading toward the frame edges
+    d = math.hypot((x - CX) / (W * 0.5), (y - CY) / (H * 0.5))
+    if d < 0.42:
+        return 0.0
+    return min(1.0, (d - 0.42) / 0.35) * (0.85 if d > 1.25 else 1.0)
 
-WIDTH = 1600
-HEIGHT = 900
-CENTER_X = WIDTH / 2
-CENTER_Y = HEIGHT / 2
+# rejection-sample nodes with a minimum spacing (blue-noise-ish)
+nodes = []
+attempts = 0
+while len(nodes) < 520 and attempts < 60000:
+    attempts += 1
+    x, y = rng.uniform(-40, W + 40), rng.uniform(-40, H + 40)
+    if rng.random() > density(x, y):
+        continue
+    if any((x - a) ** 2 + (y - b) ** 2 < 26 ** 2 for a, b in nodes):
+        continue
+    nodes.append((x, y))
 
-def distance_from_center(x, y):
-    """Calculate distance from center point."""
-    return math.sqrt((x - CENTER_X)**2 + (y - CENTER_Y)**2)
+# edges: connect each node to its 3 nearest neighbours within a radius
+edges = set()
+for i, (x, y) in enumerate(nodes):
+    near = sorted(((x - a) ** 2 + (y - b) ** 2, j) for j, (a, b) in enumerate(nodes) if j != i)
+    for d2, j in near[:3]:
+        if d2 < 80 ** 2:
+            edges.add((min(i, j), max(i, j)))
 
-def generate_nodes(count=450):
-    """Generate nodes with density increasing towards edges."""
-    nodes = []
-    max_radius = math.sqrt(CENTER_X**2 + CENTER_Y**2)
-    
-    for _ in range(count):
-        # Bias towards edges: use power function to push more nodes outward
-        angle = random.uniform(0, 2 * math.pi)
-        # Use squared random to push more nodes towards edges
-        radius_factor = random.uniform(0.3, 1.0) ** 0.6
-        radius = radius_factor * max_radius
-        
-        x = CENTER_X + radius * math.cos(angle)
-        y = CENTER_Y + radius * math.sin(angle)
-        
-        # Keep within bounds
-        x = max(50, min(WIDTH - 50, x))
-        y = max(50, min(HEIGHT - 50, y))
-        
-        # Node size varies, larger towards edges
-        size = 2 + radius_factor * 2.5
-        
-        # Brightness increases towards edges
-        dist_factor = distance_from_center(x, y) / max_radius
-        brightness = 0.3 + dist_factor * 0.7
-        
-        nodes.append({
-            'x': x,
-            'y': y,
-            'size': size,
-            'brightness': brightness,
-            'dist_factor': dist_factor
-        })
-    
-    return nodes
+def hexagon(x, y, r, rot):
+    pts = []
+    for k in range(6):
+        a = rot + k * math.pi / 3
+        pts.append(f"{x + r * math.cos(a):.1f},{y + r * math.sin(a):.1f}")
+    return " ".join(pts)
 
-def find_nearby_nodes(nodes, index, max_distance=150):
-    """Find nodes within max_distance of the given node."""
-    node = nodes[index]
-    nearby = []
-    
-    for i, other in enumerate(nodes):
-        if i == index:
-            continue
-        
-        dist = math.sqrt((node['x'] - other['x'])**2 + (node['y'] - other['y'])**2)
-        if dist < max_distance:
-            nearby.append((i, dist))
-    
-    return nearby
+out = []
+out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="CellGemma">')
+out.append('''<defs>
+<radialGradient id="bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#030712"/><stop offset="0.45" stop-color="#06122b"/><stop offset="1" stop-color="#0a1f4d"/></radialGradient>
+<radialGradient id="vig" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity="0.85"/><stop offset="0.55" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>''')
+out.append(f'<rect width="{W}" height="{H}" fill="url(#bg)"/>')
 
-def generate_edges(nodes):
-    """Generate edges connecting nearby nodes."""
-    edges = []
-    
-    for i, node in enumerate(nodes):
-        # Connect to 3-6 nearest neighbors
-        nearby = find_nearby_nodes(nodes, i, max_distance=180)
-        nearby.sort(key=lambda x: x[1])  # Sort by distance
-        
-        # Connect to 3-5 nearest, fewer connections near center
-        num_connections = 3 if node['dist_factor'] < 0.4 else random.randint(3, 5)
-        
-        for j, dist in nearby[:num_connections]:
-            if i < j:  # Avoid duplicate edges
-                # Edge opacity based on distance and position
-                opacity = 0.15 + (1 - dist / 180) * 0.25
-                # Dimmer near center
-                if node['dist_factor'] < 0.5 or nodes[j]['dist_factor'] < 0.5:
-                    opacity *= 0.5
-                
-                edges.append({
-                    'x1': node['x'],
-                    'y1': node['y'],
-                    'x2': nodes[j]['x'],
-                    'y2': nodes[j]['y'],
-                    'opacity': opacity,
-                    'width': 1.0 + random.uniform(0, 0.5)
-                })
-    
-    return edges
+# hexagonal cell outlines (faint) around a subset of nodes
+out.append('<g fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="1.2">')
+for (x, y) in nodes:
+    if rng.random() < 0.38:
+        out.append(f'<polygon points="{hexagon(x, y, rng.uniform(14, 30), rng.uniform(0, math.pi))}"/>')
+out.append('</g>')
 
-def choose_color(brightness, dist_factor):
-    """Choose color based on brightness and distance from center."""
-    if brightness > 0.7 and random.random() < 0.3:
-        return '#22d3ee'  # Cyan for highlights
-    elif dist_factor > 0.6:
-        return '#60a5fa'  # Lighter blue towards edges
-    else:
-        return '#3b82f6'  # Standard blue
+# edges with glow
+out.append('<g stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.2" filter="url(#glow)">')
+for i, j in sorted(edges):
+    (x1, y1), (x2, y2) = nodes[i], nodes[j]
+    out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+out.append('</g>')
 
-def generate_svg():
-    """Generate the complete SVG."""
-    nodes = generate_nodes(450)
-    edges = generate_edges(nodes)
-    
-    svg_parts = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">',
-        '  <defs>',
-        '    <radialGradient id="bgGradient" cx="50%" cy="50%" r="80%">',
-        '      <stop offset="0%" style="stop-color:#1a2638;stop-opacity:1" />',
-        '      <stop offset="40%" style="stop-color:#0f1419;stop-opacity:1" />',
-        '      <stop offset="100%" style="stop-color:#050709;stop-opacity:1" />',
-        '    </radialGradient>',
-        '    <radialGradient id="centerFade" cx="50%" cy="50%" r="40%">',
-        '      <stop offset="0%" style="stop-color:#000000;stop-opacity:1" />',
-        '      <stop offset="100%" style="stop-color:#000000;stop-opacity:0" />',
-        '    </radialGradient>',
-        '    <filter id="glow">',
-        '      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>',
-        '      <feMerge>',
-        '        <feMergeNode in="coloredBlur"/>',
-        '        <feMergeNode in="SourceGraphic"/>',
-        '      </feMerge>',
-        '    </filter>',
-        '    <filter id="strongGlow">',
-        '      <feGaussianBlur stdDeviation="6" result="blur"/>',
-        '      <feMerge>',
-        '        <feMergeNode in="blur"/>',
-        '        <feMergeNode in="SourceGraphic"/>',
-        '      </feMerge>',
-        '    </filter>',
-        '  </defs>',
-        '  ',
-        '  <!-- Background -->',
-        '  <rect width="1600" height="900" fill="url(#bgGradient)"/>',
-        '  <ellipse cx="800" cy="450" rx="400" ry="300" fill="url(#centerFade)" opacity="0.6"/>',
-        '  ',
-        '  <!-- Edges (connections) -->',
-        '  <g opacity="0.8" filter="url(#glow)">',
-    ]
-    
-    # Add edges
-    for edge in edges:
-        svg_parts.append(
-            f'    <line x1="{edge["x1"]:.1f}" y1="{edge["y1"]:.1f}" '
-            f'x2="{edge["x2"]:.1f}" y2="{edge["y2"]:.1f}" '
-            f'stroke="#3b82f6" stroke-width="{edge["width"]:.1f}" '
-            f'opacity="{edge["opacity"]:.2f}"/>'
-        )
-    
-    svg_parts.extend([
-        '  </g>',
-        '  ',
-        '  <!-- Nodes -->',
-        '  <g filter="url(#glow)">',
-    ])
-    
-    # Add nodes
-    for node in nodes:
-        color = choose_color(node['brightness'], node['dist_factor'])
-        opacity = 0.5 + node['brightness'] * 0.5
-        
-        # Some nodes get extra glow
-        if node['brightness'] > 0.8 and random.random() < 0.15:
-            svg_parts.append(
-                f'    <circle cx="{node["x"]:.1f}" cy="{node["y"]:.1f}" '
-                f'r="{node["size"] * 2:.1f}" fill="{color}" opacity="0.3" '
-                f'filter="url(#strongGlow)"/>'
-            )
-        
-        svg_parts.append(
-            f'    <circle cx="{node["x"]:.1f}" cy="{node["y"]:.1f}" '
-            f'r="{node["size"]:.1f}" fill="{color}" opacity="{opacity:.2f}"/>'
-        )
-    
-    svg_parts.extend([
-        '  </g>',
-        '  ',
-        '  <!-- Title -->',
-        '  <g filter="url(#strongGlow)">',
-        '    <text x="800" y="440" font-family="system-ui, -apple-system, \'Segoe UI\', Arial, sans-serif" '
-        'font-size="110" font-weight="700" text-anchor="middle" letter-spacing="-0.03em">',
-        '      <tspan fill="#ffffff">Cell</tspan><tspan fill="#4f8cff">Gemma</tspan>',
-        '    </text>',
-        '  </g>',
-        '</svg>',
-    ])
-    
-    return '\n'.join(svg_parts)
+# soft halos behind bright nodes
+out.append('<g filter="url(#softglow)" fill="#22d3ee" fill-opacity="0.55">')
+for (x, y) in nodes:
+    if rng.random() < 0.12:
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rng.uniform(6, 12):.1f}"/>')
+out.append('</g>')
 
-if __name__ == '__main__':
-    svg_content = generate_svg()
-    output_path = '../public/assets/cellgemma-hero.svg'
-    
-    with open(output_path, 'w', encoding='utf-8') as f:
-        f.write(svg_content)
-    
-    print(f"Generated {output_path}")
-    print(f"Size: {len(svg_content)} bytes ({len(svg_content)/1024:.1f} KB)")
+# nodes
+out.append('<g filter="url(#glow)">')
+for (x, y) in nodes:
+    r = rng.choice([1.6, 2, 2.4, 3, 3.6]) if rng.random() > 0.08 else rng.uniform(4.5, 6)
+    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{rng.choice(COLORS)}"/>')
+out.append('</g>')
+
+# dark centre vignette so the title reads cleanly
+out.append(f'<ellipse cx="{CX}" cy="{CY}" rx="{W*0.36}" ry="{H*0.40}" fill="url(#vig)"/>')
+FONT = "font-family=\"Inter, Roboto, 'Helvetica Neue', Arial, sans-serif\" font-size=\"128\" font-weight=\"600\" letter-spacing=\"-2\""
+SPLIT = CX - 65  # 'Cell' ends here, 'Gemma' starts here (two anchored runs render consistently everywhere)
+out.append(f'<text x="{SPLIT}" y="{CY + 44}" text-anchor="end" fill="#ffffff" {FONT}>Cell</text>')
+out.append(f'<text x="{SPLIT}" y="{CY + 44}" text-anchor="start" fill="#4f8cff" {FONT}>Gemma</text>')
+out.append('</svg>')
+print("\n".join(out))

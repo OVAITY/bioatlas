@@ -2438,7 +2438,7 @@
       description: "Predicts how human cells' gene expression responds to perturbations (small molecules, CRISPR, cytokines). Fine-tuned on data including clinical patient cohorts. Not for clinical use.",
       evidenceLabel: "alphaXiv preprint (Dec 2026)",
       heroImage: "/assets/cellgemma-hero.svg",
-      heroAlt: "CellGemma: network visualization showing connected cellular nodes representing the model's perturbation prediction capabilities",
+      heroAlt: "Original BioAtlas artwork: a glowing blue network of cell-like nodes around the CellGemma title",
       diagramImage: "/assets/cellgemma-diagram.svg",
       diagramAlt: "CellGemma architecture: cells as sentences flow through Gemma 4 E4B to predict residual gene changes",
       links: [
@@ -2456,7 +2456,7 @@
         ${spotlight.enabled ? `
         <aside class="model-spotlight">
           <div class="spotlight-hero">
-            <img src="${escapeHtml(spotlight.heroImage)}" alt="${escapeHtml(spotlight.heroAlt)}" loading="lazy" />
+            <img src="${escapeHtml(spotlight.heroImage)}" alt="${escapeHtml(spotlight.heroAlt)}" />
           </div>
           <div class="spotlight-content">
             <div class="spotlight-header">
