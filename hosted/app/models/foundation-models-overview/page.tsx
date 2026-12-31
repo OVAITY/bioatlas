@@ -89,6 +89,8 @@ export default function Page() {
           <h3 style={{ marginTop: 0 }}>Related Resources</h3>
           <ul style={{ marginBottom: 0 }}>
             <li><Link href="/learn/foundation-models">Foundation Models Primer (For Newcomers)</Link></li>
+            <li><Link href="/structures/protein-structure-prediction-overview">Protein Structure Prediction Overview</Link></li>
+            <li><Link href="/learn/protein-structure-prediction">Protein Structure Prediction Primer</Link></li>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Hash-based SPA routes for the main single-page app */}
             <li><a href="/#/models">Browse 2,565 AI Foundation Models</a></li>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Hash-based SPA routes for the main single-page app */}

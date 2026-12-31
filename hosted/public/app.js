@@ -606,6 +606,40 @@
           ${topics.map((topic) => `<span class="chip">${escapeHtml(topic)}</span>`).join("")}
         </div>
 
+        <div class="section-head" style="margin-top:44px;"><h2>State of the Field</h2></div>
+        <div class="learn-doors">
+          <a class="learn-door" href="/learn/foundation-models">
+            <div class="learn-door-kicker">Primer</div>
+            <h3>Foundation models</h3>
+            <p>What foundation models are and how they are used in biology.</p>
+          </a>
+          <a class="learn-door" href="/models/foundation-models-overview">
+            <div class="learn-door-kicker">Overview</div>
+            <h3>Foundation models overview</h3>
+            <p>Capabilities, comparisons, and open questions.</p>
+          </a>
+          <a class="learn-door" href="/learn/single-cell-rna-seq">
+            <div class="learn-door-kicker">Primer</div>
+            <h3>Single-cell RNA-seq</h3>
+            <p>How single-cell transcriptomes are measured and analysed.</p>
+          </a>
+          <a class="learn-door" href="/scrna/single-cell-rna-seq-overview">
+            <div class="learn-door-kicker">Overview</div>
+            <h3>Single-cell RNA-seq overview</h3>
+            <p>Platforms, methods, and validation status.</p>
+          </a>
+          <a class="learn-door" href="/learn/protein-structure-prediction">
+            <div class="learn-door-kicker">Primer</div>
+            <h3>Protein structure prediction</h3>
+            <p>From homology models to AlphaFold and CASP.</p>
+          </a>
+          <a class="learn-door" href="/structures/protein-structure-prediction-overview">
+            <div class="learn-door-kicker">Overview</div>
+            <h3>Protein structure overview</h3>
+            <p>When predictions are reliable, and where they fail.</p>
+          </a>
+        </div>
+
         <div class="section-head" style="margin-top:44px;"><h2>How to use this guide</h2></div>
         <div class="howto">
           <div class="howto-item"><span class="howto-num">01</span><p>Begin with Essential + Foundation concepts in the Atlas.</p></div>

@@ -1,14 +1,15 @@
 # State of the Field: Foundation Models for Biology
 
 **Field:** Artificial Intelligence / Computational Biology  
-**Review Date:** 2026-12-03  
-**Last Updated:** 2026-12-03  
+**Review Date:** 2026-12-31  
+**Last Updated:** 2026-12-31  
 **Reviewer:** BioAtlas Editorial Team
 
 ---
 
 ## Changelog
 
+- **2026-12-31:** Evidence refresh since 2026-12-03. CASP17 official numerical results were posted and the Rome conference was held 1–5 December 2026; CASP17 assessment papers were not yet published. Protein-structure claims that previously stopped at CASP15 now point to the published CASP16 assessments and to the new Protein Structure Prediction overview. AlphaFold 3 access text updated: inference code relicensed to Apache 2.0 on 9 June 2026; weights remain under separate non-commercial terms. Geneformer validation label corrected to peer-reviewed, with independent zero-shot evaluations mixed or negative (Kedzierska et al., Genome Biol 2025, DOI: 10.1186/s13059-025-03574-x, PMID: 40251685). No other material change to the foundation-model claims reviewed on 2026-12-03.
 - **2026-12-03 (second update):** Added CellGemma Spotlight section covering Google DeepMind's Dec 2026 perturbation-prediction model (564M cells, 49% biological signal recovery, GPNMB CAR T validation). Updated Major Releases table. Fixed scGPT table entry to use qualitative wording consistent with zero-shot evaluation critique.
 - **2026-12-03:** Evidence review completed. All 17 unique DOI citations verified. No material changes to field state since last review (2026-12-02). All cited papers remain current and accurately represented. scGPT parameter count in this overview correct at context (~98B for ESM-3, described as largest; scGPT discussed in single-cell context).
 - **2026-12-02:** Initial state-of-the-field overview created. Covers foundation models for proteins, genomics, and single-cell biology through late 2024/early 2025 developments. All major claims cited to peer-reviewed literature or validated preprints.
@@ -70,7 +71,8 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 #### **Protein Structure Prediction**
 
 **What works:**
-- **Single-chain protein structure prediction** with AlphaFold 2 achieves near-experimental accuracy for most proteins. In CASP15 (2022), over 90% of best-model predictions had Cα RMSD below 3 Å, and 40% below 1 Å [Kryshtafovych et al., Proteins 2023, DOI: 10.1002/prot.26617]. Note: These are best predictions across all participating groups, not default AlphaFold2 runs.
+- **Single-chain protein structure prediction** with AlphaFold 2 achieves near-experimental accuracy for most proteins. In CASP15 (2022), over 90% of best-model predictions had Cα RMSD below 3 Å, and 40% below 1 Å [Kryshtafovych et al., Proteins 2023, DOI: 10.1002/prot.26617]. Note: These are best predictions across all participating groups, not default AlphaFold2 runs. The same CASP15 overview states that standard AlphaFold 2 with default parameters produced the highest-quality result for about two-thirds of targets.
+- **CASP16 (2024), assessed in papers published 2025–2026:** single-domain fold prediction was described as nearly solved, with no significant further gain in monomer agreement versus experiment, consistent with a plateau near experimental uncertainty [Yuan et al., Proteins 2026, DOI: 10.1002/prot.70031; Kryshtafovych et al., Proteins 2026, DOI: 10.1002/prot.70076]. Full treatment: [Protein Structure Prediction overview](/structures/protein-structure-prediction-overview).
 - **Accuracy is reliable when:**
   - The protein has homologs in sequence databases (not orphan proteins)
   - Structure is globular and folded (not intrinsically disordered)
@@ -170,7 +172,7 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 - Requires multiple sequence alignments (MSAs); accuracy degrades for orphan proteins or rapidly evolving sequences
 - Does not model conformational dynamics or allosteric transitions
 - AlphaFold 3 ligand-binding predictions depend on ligand chemistry; accuracy lower for flexible or weakly binding ligands
-- AlphaFold 3 weights not fully open (server access only as of late 2024)
+- AlphaFold 3 access is split: inference code was relicensed to Apache 2.0 on 9 June 2026 (release v3.0.3), but model parameters remain under separate non-commercial terms ([AlphaFold 3 repository](https://github.com/google-deepmind/alphafold3); [v3.0.3 notes](https://github.com/google-deepmind/alphafold3/releases/tag/v3.0.3))
 
 **Evidence:**
 - CASP14 and CASP15 assessments: AlphaFold 2 ranked first for single-chain prediction [Jumper et al., Nature 2021; Kryshtafovych et al., Proteins 2023]
@@ -325,7 +327,8 @@ These capabilities are reshaping drug discovery, synthetic biology, disease mode
 - **Gene-network predictions coarse:** Identifies broad regulatory hierarchy but misses cis-regulatory element details
 
 **Evidence:**
-- Zero-shot and fine-tuned tasks: Geneformer outperformed task-specific models on chromatin-state prediction, isoform-choice prediction, and perturbation-response tasks [Theodoris et al., Nature 2023]
+- Original-paper tasks: Geneformer outperformed task-specific models on chromatin-state prediction, isoform-choice prediction, and perturbation-response tasks in the Nature 2023 study [Theodoris et al., Nature 2023]. **Evidence label:** peer-reviewed.
+- Independent zero-shot evaluation: Geneformer cell embeddings underperformed HVG, Harmony, and scVI on the clustering metrics reported by Kedzierska et al. [Genome Biol 2025, DOI: 10.1186/s13059-025-03574-x]. **Evidence label:** peer-reviewed; independent evaluations mixed/negative for zero-shot.
 - Cardiomyopathy target validation: Fine-tuned Geneformer predicted that *TEAD4* downregulation improves cardiomyocyte function; experimentally confirmed in iPSC model [Theodoris et al., Nature 2023]
 
 ---
@@ -468,8 +471,8 @@ CellGemma was used to perform genome-wide CRISPR screens (~20,000 genes) and che
 | **Evo** | Nov 2024 | Peer-reviewed (Science 2024) | 7B-parameter genomic model; 131k context; generated functional CRISPR systems (experimental validation) |
 | **RoseTTAFold All-Atom** | Mar 2024 | Peer-reviewed (Science 2024) | Unified biomolecular prediction; designed functional heme binder (crystal structure validated) |
 | **CellGemma** | Dec 2026 | alphaXiv preprint (Dec 2026) | 564M-cell perturbation model; only broad-coverage model to beat mean baseline (49% signal vs 33%); GPNMB CAR T validation |
-| **scGPT** | Feb 2024 | Peer-reviewed (Nature Methods 2024) | 33M-cell single-cell foundation model; strong fine-tuned performance; zero-shot often below baselines (Kedzierska 2025) |
-| **Geneformer** | May 2023 | Peer-reviewed (Nature 2023) | 30M-cell model; interpretable attention; cardiomyopathy target validation |
+| **scGPT** | Feb 2024 | Peer-reviewed (Nature Methods 2024); independent zero-shot evaluations mixed/negative (Kedzierska et al., Genome Biol 2025) | 33M-cell single-cell foundation model; strong fine-tuned performance; zero-shot often below baselines |
+| **Geneformer** | May 2023 | Peer-reviewed (Nature 2023); independent zero-shot evaluations mixed/negative (Kedzierska et al., Genome Biol 2025) | 30M-cell model; interpretable attention; cardiomyopathy target validation; zero-shot cell embeddings often below HVG, Harmony, and scVI |
 | **Nucleotide Transformer** | Nov 2024 | Journal (Nature Methods 2024) | 2.5B-parameter DNA model; transfer learning for variant prioritization |
 
 ### What Still Needs Validation
@@ -606,6 +609,7 @@ CellGemma was used to perform genome-wide CRISPR screens (~20,000 genes) and che
 - Jumper et al., "Highly accurate protein structure prediction with AlphaFold," *Nature* 2021, DOI: 10.1038/s41586-021-03819-2 — AlphaFold 2
 - Abramson et al., "Accurate structure prediction of biomolecular interactions with AlphaFold 3," *Nature* 2024, DOI: 10.1038/s41586-024-07487-w — AlphaFold 3
 - Krishna et al., "Generalized biomolecular modeling and design with RoseTTAFold All-Atom," *Science* 2024, DOI: 10.1126/science.adl2528 — RFAA
+- Dedicated overview: [State of the Field: Protein Structure Prediction](/structures/protein-structure-prediction-overview) and [primer](/learn/protein-structure-prediction)
 
 **Protein Sequence & Design:**
 - Rives et al., "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences," *PNAS* 2021, DOI: 10.1073/pnas.2016239118 — ESM-1b
@@ -623,6 +627,8 @@ CellGemma was used to perform genome-wide CRISPR screens (~20,000 genes) and che
 
 **Benchmarks:**
 - Kryshtafovych et al., "Critical assessment of methods of protein structure prediction (CASP)—Round XV," *Proteins* 2023, DOI: 10.1002/prot.26617 — CASP15 structure-prediction assessment
+- Kryshtafovych et al., "Progress and Bottlenecks for Deep Learning in Computational Structure Biology: CASP Round XVI," *Proteins* 2026, DOI: 10.1002/prot.70076 — CASP16 overview assessment
+- Yuan et al., "CASP16 Protein Monomer Structure Prediction Assessment," *Proteins* 2026, DOI: 10.1002/prot.70031 — CASP16 monomer assessment
 - Zhou et al., "The CAFA challenge reports improved protein function prediction and new functional annotations for hundreds of genes through experimental screens," *Genome Biol.* 2019, DOI: 10.1186/s13059-019-1835-8 — CAFA function-prediction assessment
 
 ---

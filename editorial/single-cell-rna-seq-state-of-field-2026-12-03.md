@@ -1,14 +1,15 @@
 # State of the Field: Single-Cell RNA Sequencing
 
 **Field:** Genomics / Functional Genomics  
-**Review Date:** 2026-12-03  
-**Last Updated:** 2026-12-03  
+**Review Date:** 2026-12-31  
+**Last Updated:** 2026-12-31  
 **Reviewer:** BioAtlas Editorial Team
 
 ---
 
 ## Changelog
 
+- **2026-12-31:** Evidence refresh since 2026-12-03. Reviewed primary sources and releases after the last overview date. New specialized methods papers appeared (for example REFLEX, Nature Methods 2026, DOI: 10.1038/s41592-026-03326-0, and LongBench, Nature Methods 2026, DOI: 10.1038/s41592-026-03353-x); they do not change the established platform, integration, or differential-expression claims in this overview. scGPT and Geneformer remain labelled peer-reviewed, with independent zero-shot evaluations mixed or negative. Verified citation: Kedzierska, Crawford, Amini & Lu, "Zero-shot evaluation reveals limitations of single-cell foundation models," Genome Biology 2025, 26:101, DOI: 10.1186/s13059-025-03574-x, PMID: 40251685. Corrected the scGPT developer line, which had named a Stanford lab rather than the Bowang Lab authorship on the Nature Methods paper. Reviewed, no material change to the field-state conclusions.
 - **2026-12-03:** Initial state-of-the-field overview created. Covers experimental platforms, computational methods, and foundation models for single-cell RNA-seq through late 2024. All major claims cited to peer-reviewed literature or validated preprints.
 
 ---
@@ -346,7 +347,7 @@ Single-cell RNA-seq has become foundational for:
 
 **Architecture:** Transformer with 12 encoder layers, 8 attention heads, pretrained on 33 million cells from multiple species (human, mouse, zebrafish) using masked gene prediction and cell-type contrastive learning. The model has ~51 million parameters [Cui et al., Nat Methods 2024; model card documentation].
 
-**Developer:** Cui Lab (Stanford)  
+**Developer:** Bowang Lab (Haotian Cui and colleagues)  
 **Reference:** [Cui et al., Nat Methods 2024, DOI: 10.1038/s41592-024-02201-0]
 
 **Use Cases:**
@@ -383,7 +384,7 @@ Single-cell RNA-seq has become foundational for:
 #### **Foundation Models: Promise and Limitations (2023-2025)**
 
 - **Geneformer** (May 2023, Nature) and **scGPT** (Feb 2024, Nat Methods) demonstrated transfer learning approaches for single-cell analysis, with strong performance on fine-tuned tasks reported in original publications.
-- **Validation status:** Peer-reviewed. However, independent zero-shot evaluation (Kedzierska et al., Genome Biol 2025) found both models underperform simpler baselines (HVG, Harmony, scVI) when used without fine-tuning. HVG outperforms both models across all metrics [Kedzierska et al., Genome Biol 2025].
+- **Validation status:** Peer-reviewed. Independent evaluations are mixed or negative for zero-shot use: Kedzierska et al., Genome Biol 2025 (DOI: 10.1186/s13059-025-03574-x, PMID: 40251685) found both models often underperform simpler baselines (HVG, Harmony, scVI) when used without fine-tuning. HVG outperformed both models across the clustering metrics reported in that study. These models are not labelled independently replicated.
 - **Remaining questions:** How to improve zero-shot performance, optimal pretraining objectives for single-cell data, whether masked language modeling is suitable for learning cell embeddings.
 
 #### **Long-Read Single-Cell RNA-Seq (2023-2024)**
