@@ -7398,9 +7398,9 @@ window.DATA = {
 "datasets": [
 {
 "Name": "CASP (Critical Assessment of Structure Prediction)",
-"Summary": "Biennial blind protein structure prediction assessment; independent benchmark for evaluating structure-prediction methods.",
+"Summary": "Biennial blind protein structure prediction assessment; independent benchmark for evaluating structure-prediction methods. CASP16 assessment papers are published; CASP17 official numerical results were posted in 2026 and assessment papers were pending as of 2026-12-31.",
 "Access URL": "https://predictioncenter.org/",
-"Version": "CASP15 (2022)",
+"Version": "CASP16 assessments published; CASP17 numerical results posted 2026",
 "License": null,
 "Domain": "AI & Computational Research"
 },
@@ -7547,6 +7547,94 @@ window.DATA = {
 "Type": "journal",
 "Summary": "Nucleotide Transformer: Up to 2.5B-parameter DNA foundation models for variant prioritization and regulatory-element prediction.",
 "Domain": "AI & Computational Research"
+},
+{
+"Title": "Highly accurate protein structure prediction with AlphaFold",
+"Authors": "Jumper et al.",
+"Venue": "Nature",
+"Published": "2021-07-15",
+"DOI": "10.1038/s41586-021-03819-2",
+"PMID": "34265844",
+"Type": "journal",
+"Summary": "AlphaFold 2: peer-reviewed CASP14 structure prediction with median backbone accuracy of 0.96 Å Cα r.m.s.d. at 95% coverage.",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+"Authors": "Baek et al.",
+"Venue": "Science",
+"Published": "2021-07-15",
+"DOI": "10.1126/science.abj8754",
+"PMID": "34282049",
+"Type": "journal",
+"Summary": "RoseTTAFold: three-track network for protein structure and complex prediction.",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Title": "Evolutionary-scale prediction of atomic-level protein structure with a language model",
+"Authors": "Lin et al.",
+"Venue": "Science",
+"Published": "2023-03-16",
+"DOI": "10.1126/science.ade2574",
+"PMID": "36927031",
+"Type": "journal",
+"Summary": "ESMFold: single-sequence structure prediction and the ESM Metagenomic Atlas.",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Title": "ColabFold: making protein folding accessible to all",
+"Authors": "Mirdita et al.",
+"Venue": "Nature Methods",
+"Published": "2022-05-30",
+"DOI": "10.1038/s41592-022-01488-1",
+"PMID": "35637307",
+"Type": "journal",
+"Summary": "ColabFold accelerates AlphaFold2 and RoseTTAFold by faster MMseqs2 homology search.",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Title": "Progress and Bottlenecks for Deep Learning in Computational Structure Biology: CASP Round XVI",
+"Authors": "Kryshtafovych et al.",
+"Venue": "Proteins",
+"Published": "2025-11-03",
+"DOI": "10.1002/prot.70076",
+"PMID": "41178755",
+"Type": "journal",
+"Summary": "CASP16 overview: monomer agreement plateaued near experimental uncertainty; complexes improved but remain unsolved; RNA prediction stayed poor without templates.",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Title": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+"Authors": "Kedzierska et al.",
+"Venue": "Genome Biology",
+"Published": "2025-04-18",
+"DOI": "10.1186/s13059-025-03574-x",
+"PMID": "40251685",
+"Type": "journal",
+"Summary": "Independent zero-shot evaluation: scGPT and Geneformer often underperform HVG, Harmony, and scVI baselines.",
+"Domain": "Omics"
+},
+{
+"Title": "AlphaFold predictions are valuable hypotheses and accelerate but do not replace experimental structure determination",
+"Authors": "Terwilliger et al.",
+"Venue": "Nature Methods",
+"Published": "2023-11-30",
+"DOI": "10.1038/s41592-023-02087-4",
+"PMID": "38036854",
+"Type": "journal",
+"Summary": "AlphaFold models are useful hypotheses; high pLDDT does not guarantee agreement with crystallographic maps.",
+"Domain": "Proteins & Proteomics"
+},
+{
+"Title": "Assessing the potential of deep learning for protein–ligand docking",
+"Authors": "Morehead et al.",
+"Venue": "Nature Machine Intelligence",
+"Published": "2025-12-31",
+"DOI": "10.1038/s42256-025-01160-1",
+"PMID": "41624973",
+"Type": "journal",
+"Summary": "PoseBench: cofolding methods generally beat classical docking, but AlphaFold 3 remains challenged by new ligand poses.",
+"Domain": "Proteins & Proteomics"
 }
 ],
 "meta": {
@@ -7554,6 +7642,6 @@ window.DATA = {
 "methodologyCount": 64,
 "stageCount": 8,
 "datasetCount": 5,
-"publicationCount": 9
+"publicationCount": 18
 }
 };

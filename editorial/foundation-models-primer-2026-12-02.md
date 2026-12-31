@@ -311,21 +311,22 @@ Computational predictions must be validated experimentally:
 
 After this primer, explore:
 
-1. **[State of the Field: Foundation Models for Biology](foundation-models-biology-state-of-field-2026-12-02.md)** — Comprehensive overview of capabilities, comparisons, limitations, and open questions
+1. **[State of the Field: Foundation Models for Biology](/models/foundation-models-overview)** — Comprehensive overview of capabilities, comparisons, limitations, and open questions
+2. **[Protein structure prediction primer](/learn/protein-structure-prediction)** and **[overview](/structures/protein-structure-prediction-overview)** — AlphaFold, CASP, and when predictions are reliable
 
-2. **BioAtlas Concepts:**
+3. **BioAtlas Concepts:**
    - Foundation Model
    - Transfer Learning
    - Self-Supervised Learning
    - Protein Language Model
    - Embedding
 
-3. **BioAtlas Explore:**
+4. **BioAtlas Explore:**
    - Browse 2,565 AI foundation models for biology
    - Explore datasets (UniProt, PDB, CELLxGENE)
    - Review methods (Protein Structure Prediction, Single-Cell RNA-seq)
 
-4. **Hands-on Tutorials:**
+5. **Hands-on Tutorials:**
    - AlphaFold Colab notebooks
    - scGPT documentation and examples
    - Hugging Face model cards for Nucleotide Transformer, ESM-2

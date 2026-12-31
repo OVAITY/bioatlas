@@ -409,6 +409,74 @@ test("includes VirTues-M2 model node", async () => {
   assert.ok(virtues, "Original VirTues model should still be present");
 });
 
+async function withProductionServer(run) {
+  const { spawn } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const port = 3456;
+  const child = spawn("npx", ["next", "start", "-p", String(port)], {
+    cwd: fileURLToPath(new URL("..", import.meta.url)),
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, PORT: String(port) },
+    detached: true,
+  });
+  let output = "";
+  child.stdout.on("data", (chunk) => {
+    output += chunk.toString();
+  });
+  child.stderr.on("data", (chunk) => {
+    output += chunk.toString();
+  });
+
+  async function fetchRoute(pathname) {
+    const started = Date.now();
+    while (Date.now() - started < 30000) {
+      try {
+        const response = await fetch(`http://127.0.0.1:${port}${pathname}`);
+        if (response.ok) return await response.text();
+      } catch {
+        // Server is still starting.
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    throw new Error(`Timed out waiting for ${pathname}. Server output:\n${output}`);
+  }
+
+  try {
+    await run(fetchRoute);
+  } finally {
+    if (child.pid) {
+      try {
+        process.kill(-child.pid, "SIGTERM");
+      } catch {
+        child.kill("SIGTERM");
+      }
+    }
+  }
+}
+
+test("renders protein structure overview and primer routes with key headings", async () => {
+  await withProductionServer(async (fetchRoute) => {
+    const overview = await fetchRoute("/structures/protein-structure-prediction-overview");
+    assert.match(overview, /State of the Field: Protein Structure Prediction/);
+    assert.match(overview, /What Protein Structure Prediction Studies and Why It Matters/);
+    assert.match(overview, /What Researchers Can Reliably Do Today/);
+    assert.match(overview, /Leading Approaches: Methods Compared/);
+    assert.match(overview, /Recent Developments and Validation Status/);
+    assert.match(overview, /Open Questions, Disagreements, and Adoption Barriers/);
+    assert.match(overview, /Where to Go Next/);
+    assert.match(overview, /CASP16/);
+    assert.match(overview, /intrinsically disordered/i);
+    assert.doesNotMatch(overview, /Spotlight: CellGemma/);
+
+    const primer = await fetchRoute("/learn/protein-structure-prediction");
+    assert.match(primer, /Primer: Protein Structure Prediction/);
+    assert.match(primer, /Why does protein structure matter/);
+    assert.match(primer, /How to read a prediction/);
+    assert.match(primer, /When predictions are reliable, and when they are not/);
+    assert.doesNotMatch(primer, /Spotlight: CellGemma/);
+  });
+});
+
 test("renders editorial markdown with h4-h6 headings and anchor IDs", async () => {
   const foundationModelsPage = await readFile(new URL("../app/models/foundation-models-overview/page.tsx", import.meta.url), "utf8");
   const foundationModelsMd = await readFile(new URL("../../editorial/foundation-models-biology-state-of-field-2026-12-02.md", import.meta.url), "utf8");
